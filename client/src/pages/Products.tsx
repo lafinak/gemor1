@@ -92,7 +92,7 @@ export default function Products() {
             }}
           />
           <div className="relative max-w-7xl mx-auto px-6 py-12">
-            <p className="text-sm text-gray-400 mb-2">Vertex PRO &gt;</p>
+            <p className="text-sm text-gray-400 mb-2">Gemor &gt;</p>
             <h1 className="text-2xl md:text-3xl font-medium tracking-wide">
               WET WEATHER PROTECTION
             </h1>

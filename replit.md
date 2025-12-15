@@ -1,8 +1,16 @@
-# VERTEX PRO - Tactical Gear E-Commerce Platform
+# GEMOR Fashion - Professional Workwear E-Commerce Platform
 
 ## Overview
 
-VERTEX PRO is a premium tactical outdoor gear e-commerce website inspired by brands like Arc'teryx LEAF/PRO, Crye Precision, and Veilance. The application presents a dark, industrial aesthetic with professional polish, showcasing tactical equipment including outerwear, packs, and accessories. The platform is built as a full-stack TypeScript application with a React frontend and Express backend.
+GEMOR Fashion s.r.o. is a professional workwear manufacturer website based in Slovakia, serving police, rescue services, railways, and postal services across Europe. The application presents a dark, sophisticated aesthetic inspired by Arc'teryx PRO/LEAF with a minimalist design approach. The platform is built as a full-stack TypeScript application with a React frontend and Express backend.
+
+## Company Information
+
+- **Company**: GEMOR Fashion s.r.o.
+- **Location**: Košická 44, 08001 Prešov, Slovakia
+- **Specialization**: Professional workwear for police, rescue services, railways, postal services
+- **Certifications**: ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, AQAP 2110 (NATO)
+- **Partners**: GORE-TEX, Lectra
 
 ## User Preferences
 
@@ -46,11 +54,20 @@ Preferred communication style: Simple, everyday language.
 │   ├── storage.ts    # Data access layer
 │   └── vite.ts       # Vite dev server integration
 ├── shared/           # Shared code (schema, types)
-└── attached_assets/  # Static images
+└── attached_assets/  # Static images and company assets
 ```
 
+### Key Pages
+- **Home**: Hero section, featured products, technology overview
+- **Products**: Product catalog with filters, Arc'teryx-style grid layout
+- **Technology**: Materials & Engineering - GORE-TEX and Lectra strategic partners
+- **About**: Company info, ISO certifications, production capacity, values
+- **Documents**: Legal documents archive - EU Innovation Project, Quality Policy, Transport Rules
+- **History**: Browsing history (placeholder)
+- **Contact**: Contact information
+
 ### Design System
-- **Theme**: Light/dark mode support via ThemeContext and Tailwind's dark class
+- **Theme**: Dark header, clean white product areas (Arc'teryx-inspired)
 - **Typography**: Inter/Roboto for UI, Roboto Mono for technical specs
 - **Colors**: CSS custom properties with HSL values for theming
 - **Spacing**: Tailwind primitives (4, 8, 12, 16, 24, 32)
@@ -77,3 +94,26 @@ Preferred communication style: Simple, everyday language.
 - **@replit/vite-plugin-runtime-error-modal**: Error overlay for development
 - **@replit/vite-plugin-cartographer**: Development tooling (Replit-specific)
 - **drizzle-kit**: Database migration tool
+
+## Assets Reference
+
+### Company Logos
+- `attached_assets/gemor_*.png` - GEMOR Fashion logos
+- `attached_assets/unnamed_*.jpg` - GEMOR Fashion with flags
+
+### Partner Logos
+- GORE-TEX logos (webp/png formats)
+- Lectra logo
+- WINDSTOPPER logo
+
+### Certifications
+- ISO 9001, 14001, 45001 logos
+- EU + Slovakia flags
+
+### Documents
+- `eurofondy.txt` - EU Innovation Project details
+- `politika_kvality.txt` - Quality Policy
+- `prepravny-poriadok.txt` - Transport Regulations
+
+### Product Photos
+- Jacket photos and production facility images

@@ -25,7 +25,7 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14 gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-lg font-bold tracking-widest text-white">VERTEX PRO</span>
+            <span className="text-lg font-bold tracking-widest text-white">GEMOR</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

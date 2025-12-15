@@ -28,11 +28,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
             <span className="text-xl font-bold tracking-widest text-foreground">
-              VERTEX
+              GEMOR
             </span>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Precision engineered tactical gear for professionals who demand
-              uncompromising performance.
+              Professional workwear and tactical apparel. Certified by the highest international standards.
             </p>
           </div>
 
@@ -96,7 +95,7 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} VERTEX. All rights reserved.
+            &copy; {new Date().getFullYear()} GEMOR Fashion s.r.o. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link
