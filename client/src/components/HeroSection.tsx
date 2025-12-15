@@ -1,55 +1,42 @@
 import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/tactical_operator_mountain_hero.png";
 
 interface HeroSectionProps {
   headline?: string;
   subheadline?: string;
   ctaText?: string;
-  onCtaClick?: () => void;
 }
 
 export default function HeroSection({
-  headline = "UNCOMPROMISING PERFORMANCE",
-  subheadline = "Precision Engineered.",
-  ctaText = "EXPLORE COLLECTION",
-  onCtaClick,
+  headline = "BUILT FOR PROFESSIONALS",
+  subheadline = "Precision engineered tactical gear for those who demand uncompromising performance.",
+  ctaText = "SHOP NOW",
 }: HeroSectionProps) {
-  const handleClick = () => {
-    if (onCtaClick) {
-      onCtaClick();
-    } else {
-      console.log("CTA clicked");
-    }
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider text-white mb-4">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-16">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-wide text-white mb-4">
           {headline}
         </h1>
-        <p className="text-xl md:text-2xl font-light tracking-widest text-white/80 mb-12">
+        <p className="text-lg md:text-xl font-light text-white/80 mb-8 max-w-xl">
           {subheadline}
         </p>
-        <Button
-          size="lg"
-          onClick={handleClick}
-          className="px-10 py-6 text-sm font-semibold tracking-widest"
-          data-testid="button-hero-cta"
-        >
-          {ctaText}
-        </Button>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ChevronDown className="h-8 w-8 text-white/60" />
+        <Link href="/products">
+          <Button
+            size="lg"
+            className="bg-white text-black hover:bg-gray-100 px-8 py-6 text-sm font-medium tracking-wider"
+            data-testid="button-hero-cta"
+          >
+            {ctaText}
+          </Button>
+        </Link>
       </div>
     </section>
   );

@@ -3,7 +3,6 @@ import HeroSection from "@/components/HeroSection";
 import ProductGrid from "@/components/ProductGrid";
 import TechnologySection from "@/components/TechnologySection";
 import BrandStatement from "@/components/BrandStatement";
-import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
 import jacketBlack from "@assets/generated_images/black_tactical_gore-tex_jacket.png";
@@ -12,45 +11,41 @@ import backpack from "@assets/generated_images/grey_tactical_assault_backpack.pn
 import pants from "@assets/generated_images/multicam_tactical_combat_pants.png";
 import goretexImage from "@assets/generated_images/gore-tex_membrane_texture_closeup.png";
 
-// todo: remove mock functionality
 const mockProducts = [
   {
     id: "alpha-jacket",
-    name: "ALPHA JACKET GEN 2",
-    category: "Outerwear",
-    price: 899,
-    techSpec: "GORE-TEX PRO",
+    name: "Alpha Jacket Gen 2.2 Men's",
+    description: "Durable waterproof/breathable shell jacket.",
+    price: 1250,
     imageUrl: jacketBlack,
-    isNew: true,
+    colorSwatches: [jacketBlack, jacketOlive],
   },
   {
     id: "gamma-softshell",
-    name: "GAMMA SOFTSHELL LT",
-    category: "Midlayer",
+    name: "Gamma Softshell LT",
+    description: "Light and packable insulated jacket.",
     price: 549,
-    techSpec: "FORTIUS 2.0",
     imageUrl: jacketOlive,
+    colorSwatches: [jacketOlive, jacketBlack],
   },
   {
     id: "assault-pack",
-    name: "ASSAULT PACK 30L",
-    category: "Packs",
+    name: "Assault Pack 30L",
+    description: "Durable tactical backpack.",
     price: 399,
-    techSpec: "500D CORDURA",
     imageUrl: backpack,
-    isNew: true,
+    colorSwatches: [backpack],
   },
   {
     id: "combat-pant",
-    name: "COMBAT PANT AR",
-    category: "Pants",
+    name: "Combat Pant AR",
+    description: "Durable combat pant.",
     price: 349,
-    techSpec: "NYCO RIPSTOP",
     imageUrl: pants,
+    colorSwatches: [pants, jacketBlack],
   },
 ];
 
-// todo: remove mock functionality
 const mockTechnologies = [
   {
     id: "gore-tex",
@@ -82,18 +77,17 @@ const mockTechnologies = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white dark:bg-background">
       <Header currentPath="/" />
       <main>
         <HeroSection />
         <ProductGrid
-          title="FEATURED PRODUCTS"
+          title="Featured Products"
           subtitle="Mission-critical equipment for demanding environments"
           products={mockProducts}
         />
         <TechnologySection technologies={mockTechnologies} />
         <BrandStatement />
-        <ContactForm />
       </main>
       <Footer />
     </div>

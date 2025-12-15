@@ -3,11 +3,10 @@ import ProductCard from "./ProductCard";
 interface Product {
   id: string;
   name: string;
-  category: string;
+  description: string;
   price: number;
-  techSpec: string;
   imageUrl: string;
-  isNew?: boolean;
+  colorSwatches?: string[];
 }
 
 interface ProductGridProps {
@@ -24,24 +23,31 @@ export default function ProductGrid({
   onProductClick,
 }: ProductGridProps) {
   return (
-    <section className="py-24 px-6">
+    <section className="py-16 px-6 bg-white dark:bg-background">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-wider text-foreground uppercase">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="mt-2 text-muted-foreground tracking-wide">
-              {subtitle}
-            </p>
-          )}
-        </div>
+        {title && (
+          <div className="mb-10">
+            <h2 className="text-xl md:text-2xl font-medium tracking-wide text-foreground">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="mt-2 text-sm text-muted-foreground">
+                {subtitle}
+              </p>
+            )}
+          </div>
+        )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
           {products.map((product) => (
             <ProductCard
               key={product.id}
-              {...product}
+              id={product.id}
+              name={product.name}
+              description={product.description}
+              price={product.price}
+              imageUrl={product.imageUrl}
+              colorSwatches={product.colorSwatches}
               onClick={onProductClick}
             />
           ))}

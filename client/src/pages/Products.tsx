@@ -1,131 +1,145 @@
 import { useState } from "react";
 import Header from "@/components/Header";
-import CategoryNav from "@/components/CategoryNav";
-import ProductGrid from "@/components/ProductGrid";
+import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
+import { ChevronDown } from "lucide-react";
 
 import jacketBlack from "@assets/generated_images/black_tactical_gore-tex_jacket.png";
 import jacketOlive from "@assets/generated_images/olive_tactical_softshell_jacket.png";
 import backpack from "@assets/generated_images/grey_tactical_assault_backpack.png";
 import pants from "@assets/generated_images/multicam_tactical_combat_pants.png";
 
-// todo: remove mock functionality
 const allProducts = [
   {
-    id: "alpha-jacket",
-    name: "ALPHA JACKET GEN 2",
-    category: "Outerwear",
-    categoryId: "outerwear",
-    price: 899,
-    techSpec: "GORE-TEX PRO",
+    id: "alpha-jacket-gen2",
+    name: "Alpha Jacket Gen 2.2 Men's",
+    description: "Durable waterproof/breathable shell jacket.",
+    price: 1250,
     imageUrl: jacketBlack,
-    isNew: true,
+    colorSwatches: [jacketBlack, jacketOlive, pants],
   },
   {
-    id: "beta-sv",
-    name: "BETA SV JACKET",
-    category: "Outerwear",
-    categoryId: "outerwear",
-    price: 749,
-    techSpec: "GORE-TEX",
+    id: "alpha-lt-jacket",
+    name: "Alpha LT Jacket Gen 2.2 Men's",
+    description: "Light and packable waterproof/breathable shell jacket.",
+    price: 1040,
+    imageUrl: jacketOlive,
+    colorSwatches: [jacketOlive, jacketBlack],
+  },
+  {
+    id: "alpha-jacket-multicam",
+    name: "Alpha Jacket Gen 2.1 MultiCam Men's",
+    description: "Durable waterproof/breathable shell jacket.",
+    price: 1550,
+    imageUrl: pants,
+    colorSwatches: [pants, jacketBlack],
+  },
+  {
+    id: "alpha-lt-multicam",
+    name: "Alpha LT Jacket Gen 2.1 MultiCam Men's",
+    description: "Light and packable waterproof/breathable shell jacket.",
+    price: 1370,
+    imageUrl: pants,
+    colorSwatches: [pants],
+  },
+  {
+    id: "alpha-pant-gen2",
+    name: "Alpha Pant Gen 2 Men's",
+    description: "Durable waterproof/breathable shell pant.",
+    price: 990,
     imageUrl: jacketBlack,
+    colorSwatches: [jacketBlack, jacketOlive, pants],
   },
   {
-    id: "gamma-softshell",
-    name: "GAMMA SOFTSHELL LT",
-    category: "Midlayer",
-    categoryId: "midlayers",
-    price: 549,
-    techSpec: "FORTIUS 2.0",
+    id: "alpha-lt-pant",
+    name: "Alpha LT Pant Gen 2.2 Men's",
+    description: "Light and packable shell pant.",
+    price: 870,
     imageUrl: jacketOlive,
+    colorSwatches: [jacketOlive, jacketBlack, pants],
   },
   {
-    id: "atom-lt",
-    name: "ATOM LT HOODY",
-    category: "Midlayer",
-    categoryId: "midlayers",
-    price: 399,
-    techSpec: "CORELOFT",
-    imageUrl: jacketOlive,
-    isNew: true,
-  },
-  {
-    id: "assault-pack",
-    name: "ASSAULT PACK 30L",
-    category: "Packs",
-    categoryId: "packs",
-    price: 399,
-    techSpec: "500D CORDURA",
+    id: "alpha-bib-pant",
+    name: "Alpha Bib Pant Gen 2 Men's",
+    description: "Durable waterproof/breathable bib shell pant.",
+    price: 1040,
     imageUrl: backpack,
-    isNew: true,
+    colorSwatches: [backpack, jacketBlack],
   },
   {
-    id: "dry-pack",
-    name: "DRY PACK 45L",
-    category: "Packs",
-    categoryId: "packs",
-    price: 449,
-    techSpec: "RIPSTOP NYLON",
-    imageUrl: backpack,
-  },
-  {
-    id: "combat-pant",
-    name: "COMBAT PANT AR",
-    category: "Pants",
-    categoryId: "outerwear",
-    price: 349,
-    techSpec: "NYCO RIPSTOP",
+    id: "alpha-pant-multicam",
+    name: "Alpha Pant Gen 2 MultiCam Men's",
+    description: "Durable waterproof/breathable shell pant.",
+    price: 1160,
     imageUrl: pants,
-  },
-  {
-    id: "assault-pant",
-    name: "ASSAULT PANT SV",
-    category: "Pants",
-    categoryId: "outerwear",
-    price: 449,
-    techSpec: "GORE-TEX PRO",
-    imageUrl: pants,
-    isNew: true,
+    colorSwatches: [pants],
   },
 ];
 
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState("all");
-
-  const filteredProducts =
-    activeCategory === "all"
-      ? allProducts
-      : allProducts.filter((p) => p.categoryId === activeCategory);
+  const [sortOpen, setSortOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white dark:bg-background">
       <Header currentPath="/products" />
-      <main className="pt-16">
-        <div className="py-16 px-6 border-b border-border">
-          <div className="max-w-7xl mx-auto">
-            <h1 className="text-3xl md:text-4xl font-bold tracking-wider text-foreground uppercase">
-              ALL PRODUCTS
+      
+      <main className="pt-14">
+        <div className="relative bg-black text-white">
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-40"
+            style={{
+              backgroundImage: `url(${jacketBlack})`,
+            }}
+          />
+          <div className="relative max-w-7xl mx-auto px-6 py-12">
+            <p className="text-sm text-gray-400 mb-2">Vertex PRO &gt;</p>
+            <h1 className="text-2xl md:text-3xl font-medium tracking-wide">
+              WET WEATHER PROTECTION
             </h1>
-            <p className="mt-4 text-muted-foreground max-w-2xl">
-              Precision-engineered tactical gear built for professionals who
-              demand uncompromising performance in the field.
-            </p>
           </div>
         </div>
 
-        <CategoryNav
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-        />
+        <div className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-background">
+          <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-6 text-sm">
+              <span className="text-muted-foreground">
+                {allProducts.length} Items
+              </span>
+              <button className="flex items-center gap-1 text-foreground hover:text-muted-foreground transition-colors">
+                Properties <ChevronDown className="w-4 h-4" />
+              </button>
+              <button className="flex items-center gap-1 text-foreground hover:text-muted-foreground transition-colors">
+                Colours <ChevronDown className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="relative">
+              <button 
+                className="flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
+                onClick={() => setSortOpen(!sortOpen)}
+              >
+                Sort <ChevronDown className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
 
-        <ProductGrid
-          title={
-            activeCategory === "all"
-              ? "ALL PRODUCTS"
-              : activeCategory.toUpperCase()
-          }
-          products={filteredProducts}
-        />
+        <div className="bg-white dark:bg-background">
+          <div className="max-w-7xl mx-auto px-6 py-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
+              {allProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  name={product.name}
+                  description={product.description}
+                  price={product.price}
+                  imageUrl={product.imageUrl}
+                  colorSwatches={product.colorSwatches}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       </main>
       <Footer />
     </div>

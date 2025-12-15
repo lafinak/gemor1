@@ -1,70 +1,68 @@
-import { Badge } from "@/components/ui/badge";
-
 interface ProductCardProps {
   id: string;
   name: string;
-  category: string;
+  description: string;
   price: number;
-  techSpec: string;
   imageUrl: string;
-  isNew?: boolean;
+  colorSwatches?: string[];
   onClick?: (id: string) => void;
 }
 
 export default function ProductCard({
   id,
   name,
-  category,
+  description,
   price,
-  techSpec,
   imageUrl,
-  isNew = false,
+  colorSwatches = [],
   onClick,
 }: ProductCardProps) {
   const handleClick = () => {
     if (onClick) {
       onClick(id);
-    } else {
-      console.log(`Product clicked: ${name}`);
     }
   };
 
   return (
     <article
-      className="group cursor-pointer border border-border rounded-md overflow-hidden hover-elevate"
+      className="group cursor-pointer text-center"
       onClick={handleClick}
       data-testid={`card-product-${id}`}
     >
-      <div className="relative aspect-square bg-card overflow-hidden">
+      <div className="relative aspect-square bg-gray-50 dark:bg-gray-900 mb-3 overflow-hidden">
         <img
           src={imageUrl}
           alt={name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
         />
-        {isNew && (
-          <Badge
-            variant="secondary"
-            className="absolute top-3 left-3 text-xs font-medium tracking-wider"
-          >
-            NEW
-          </Badge>
-        )}
       </div>
       
-      <div className="space-y-2 p-4">
-        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-          {category}
-        </p>
-        <h3 className="text-base font-semibold tracking-wide text-foreground uppercase leading-tight">
-          {name}
-        </h3>
-        <p className="text-sm font-mono text-primary tracking-wide">
-          {techSpec}
-        </p>
-        <p className="text-base font-semibold text-foreground pt-2">
-          ${price.toLocaleString()}
-        </p>
-      </div>
+      {colorSwatches.length > 0 && (
+        <div className="flex justify-center gap-1 mb-3">
+          {colorSwatches.map((swatch, index) => (
+            <div
+              key={index}
+              className="w-8 h-10 rounded-sm overflow-hidden border border-gray-200 dark:border-gray-700"
+            >
+              <img
+                src={swatch}
+                alt={`Color variant ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <h3 className="text-sm font-medium text-foreground mb-1">
+        {name}
+      </h3>
+      <p className="text-sm text-muted-foreground mb-2 px-2">
+        {description}
+      </p>
+      <p className="text-sm font-semibold text-foreground">
+        ${price.toLocaleString()}.00
+      </p>
     </article>
   );
 }
