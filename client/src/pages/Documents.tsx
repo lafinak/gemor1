@@ -25,21 +25,7 @@ Predmetom projektu je obstaranie dlhodobého hmotného a nehmotného majetku sú
 
 Hlavným očakávaným prínosom projektu bude zvýšenie kvality a pridanej hodnoty vyrobených špeciálnych odevov. Vyššia kvalita produktov okamžite podnieti nárast objednávok a tým pádom aj nárast tržieb. Realizácia projektu bude mať aj ďalšie prínosy nielen pre žiadateľa, ale aj pre dodávateľov a pre región.`;
 
-const qualityPolicyText = `Poslanie spoločnosti
-Poslaním spoločnosti GEMOR FASHION, s.r.o. je stať sa spoločnosťou profesionálne zabezpečujúcou komplexné činnosti (vývoj, výroba a servis) v oblasti produkcie konfekcie tak pre zahraničné trhy, ako aj pre domáci trh. Zabezpečiť kvalitu produktov u subdodávateľov výberom a hodnotením dodávateľov.
-
-Hodnoty spoločnosti
-Čestnosť a morálnosť v podnikaní
-Orientácia na potreby zákazníka – neustále zvyšovanie spokojnosti
-Vysoká odbornosť a profesionalita
-Lojalita
-Kontinuálne zlepšovanie v oblasti kvality, environmentu, BOZP a informačnej bezpečnosti
-Priateľské správanie sa k životnému prostrediu
-(Ochrana životného prostredia – minimalizovanie negatívnych vplyvov na životné prostredie, prevencia znečisťovania a dodržiavanie právnych a iných požiadaviek).
-Dodržiavanie zásad BOZP – prevenciou predchádzať úrazom a poškodeniu zdravia.
-(Ochrana zdravia pracovníkov – minimalizovanie negatívnych vplyvov pracovného prostredia, vybavenia a zariadení na zdravie pracovníkov a dodržiavanie právnych a iných požiadaviek).
-Zabezpečenie dostupnosti, integrity a dôvernosti údajov a informácií
-(Aktívny prístup k plneniu aplikovateľných požiadaviek a zlepšovaniu informačnej bezpečnosti – ochrany údajov a informácií v súlade s požiadavkami právnych predpisov, zákazníkov a vedenia spoločnosti stanovených v interných predpisoch)`;
+const qualityPolicyText = `V GEMOR Fashion s.r.o. dodržiavame najvyššie štandardy kvality, bezpečnosti a udržateľnosti. Sme hrdí na to, že sme držiteľmi certifikátov ISO 9001 pre riadenie kvality a ISO 14001 pre environmentálne riadenie, ISO 45001 pre bezpečnosť a ochranu zdravia pri práci, ISO 27001 pre informačnú bezpečnosť a AQAP 2110 pre riadenie kvality v obrannom priemysle. Tieto certifikáty odrážajú naše odhodlanie zabezpečiť pohodu našich zamestnancov, chrániť citlivé informácie a spĺňať požiadavky obranného priemyslu.`;
 
 const transportRulesText = `Prepravný poriadok cestnej nákladnej dopravy
 
