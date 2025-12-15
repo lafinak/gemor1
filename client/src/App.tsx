@@ -7,6 +7,8 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import Technology from "@/pages/Technology";
+import History from "@/pages/History";
+import Documents from "@/pages/Documents";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
@@ -17,6 +19,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/products" component={Products} />
       <Route path="/technology" component={Technology} />
+      <Route path="/history" component={History} />
+      <Route path="/documents" component={Documents} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

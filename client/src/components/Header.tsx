@@ -10,6 +10,8 @@ interface HeaderProps {
 const navItems = [
   { label: "PRODUCTS", href: "/products" },
   { label: "TECHNOLOGY", href: "/technology" },
+  { label: "HISTORY", href: "/history" },
+  { label: "DOCUMENTS", href: "/documents" },
   { label: "ABOUT", href: "/about" },
   { label: "CONTACT", href: "/contact" },
 ];
