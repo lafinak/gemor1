@@ -31,11 +31,11 @@ export default function ProductCard({
 
   return (
     <article
-      className="group cursor-pointer"
+      className="group cursor-pointer border border-border rounded-md overflow-hidden hover-elevate"
       onClick={handleClick}
       data-testid={`card-product-${id}`}
     >
-      <div className="relative aspect-square bg-card rounded-md overflow-hidden mb-4">
+      <div className="relative aspect-square bg-card overflow-hidden">
         <img
           src={imageUrl}
           alt={name}
@@ -51,7 +51,7 @@ export default function ProductCard({
         )}
       </div>
       
-      <div className="space-y-2">
+      <div className="space-y-2 p-4">
         <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
           {category}
         </p>

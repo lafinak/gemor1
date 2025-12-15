@@ -55,7 +55,7 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
   };
 
   return (
-    <section className="py-24 px-6 bg-card">
+    <section className="py-24 px-6 bg-muted border border-border rounded-md">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold tracking-wider text-foreground uppercase">
