@@ -52,11 +52,11 @@ export default function CategoryNav({
             return (
               <Button
                 key={category.id}
-                variant={isActive ? "secondary" : "ghost"}
+                variant={isActive ? "default" : "ghost"}
                 size="sm"
                 onClick={() => handleClick(category.id)}
-                className={`shrink-0 gap-2 ${
-                  isActive ? "text-foreground" : "text-muted-foreground"
+                className={`shrink-0 gap-2 font-semibold ${
+                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
                 data-testid={`button-category-${category.id}`}
               >

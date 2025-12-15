@@ -51,17 +51,17 @@ export default function ProductCard({
         )}
       </div>
       
-      <div className="space-y-1">
+      <div className="space-y-2">
         <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
           {category}
         </p>
-        <h3 className="text-sm font-semibold tracking-wide text-foreground uppercase">
+        <h3 className="text-base font-semibold tracking-wide text-foreground uppercase leading-tight">
           {name}
         </h3>
-        <p className="text-xs font-mono text-primary tracking-wide">
+        <p className="text-sm font-mono text-primary tracking-wide">
           {techSpec}
         </p>
-        <p className="text-sm font-medium text-foreground pt-2">
+        <p className="text-base font-semibold text-foreground pt-2">
           ${price.toLocaleString()}
         </p>
       </div>

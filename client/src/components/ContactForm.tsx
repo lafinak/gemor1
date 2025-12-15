@@ -83,7 +83,7 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
                   setFormData({ ...formData, name: e.target.value })
                 }
                 required
-                className="bg-muted border-border"
+                className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30"
                 data-testid="input-name"
               />
             </div>
@@ -103,7 +103,7 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
                   setFormData({ ...formData, email: e.target.value })
                 }
                 required
-                className="bg-muted border-border"
+                className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30"
                 data-testid="input-email"
               />
             </div>
@@ -123,7 +123,7 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
               }
             >
               <SelectTrigger
-                className="bg-muted border-border"
+                className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30"
                 data-testid="select-interest"
               >
                 <SelectValue placeholder="Select an option" />
@@ -154,7 +154,7 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
               }
               rows={5}
               required
-              className="bg-muted border-border resize-none"
+              className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30 resize-none"
               data-testid="textarea-message"
             />
           </div>
