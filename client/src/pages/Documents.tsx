@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { FileText, ChevronDown, Globe, Shield, Truck } from "lucide-react";
+import { Globe, Shield, Truck } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -15,37 +15,223 @@ const euInnovationText = `V roku 2019 sa naša spoločnosť rozhodla uchádzať 
 
 Hlavným cieľom projektu je inovácia výrobného procesu výroby špeciálnych odevov pre políciu, železnice či pošty a tým zvýšenie konkurencieschopnosti spoločnosti GEMOR Fashion s.r.o. Špecifickými cieľmi projektu sú:
 
-• Zvyšovanie efektívnosti a kvality výroby – nové inovatívne strojno-technologické vybavenie zabezpečí vyššiu rýchlosť a kvalitu výroby špeciálnych odevov
+Zvyšovanie efektívnosti a kvality výroby – nové inovatívne strojno-technologické vybavenie zabezpečí vyššiu rýchlosť a kvalitu výroby špeciálnych odevov
 
-• Znižovanie energetickej náročnosti výroby – všetky zariadenia budú mať nízku spotrebu elektrickej energie, čím sa zníži aj celková energetická náročnosť celého výrobného procesu firmy
+Znižovanie energetickej náročnosti výroby – všetky zariadenia budú mať nízku spotrebu elektrickej energie, čím sa zníži aj celková energetická náročnosť celého výrobného procesu firmy
 
-• Rast pridanej hodnoty a tržieb za vlastné výrobky – zavedením novej technológie sa rozširuje výroba podniku, zvýši sa objem tržieb, budú sa vyrábať kvalitnejšie výrobky s vyššou pridanou hodnotou`;
+Rast pridanej hodnoty a tržieb za vlastné výrobky – zavedením novej technológie sa rozširuje výroba podniku, zvýši sa objem tržieb, budú sa vyrábať kvalitnejšie výrobky s vyššou pridanou hodnotou. Nárast tržieb zabezpečí rýchlu návratnosť investícií, čím sa zabezpečí aj efektívnosť a hospodárnosť využitia nenávratného finančného prostriedku.
+
+Predmetom projektu je obstaranie dlhodobého hmotného a nehmotného majetku súvisiaceho s inováciou výrobného procesu výroby špeciálnych odevov.
+
+Hlavným očakávaným prínosom projektu bude zvýšenie kvality a pridanej hodnoty vyrobených špeciálnych odevov. Vyššia kvalita produktov okamžite podnieti nárast objednávok a tým pádom aj nárast tržieb. Realizácia projektu bude mať aj ďalšie prínosy nielen pre žiadateľa, ale aj pre dodávateľov a pre región.`;
 
 const qualityPolicyText = `Poslanie spoločnosti
-Poslaním spoločnosti GEMOR FASHION, s.r.o. je stať sa spoločnosťou profesionálne zabezpečujúcou komplexné činnosti (vývoj, výroba a servis) v oblasti produkcie konfekcie tak pre zahraničné trhy, ako aj pre domáci trh.
+Poslaním spoločnosti GEMOR FASHION, s.r.o. je stať sa spoločnosťou profesionálne zabezpečujúcou komplexné činnosti (vývoj, výroba a servis) v oblasti produkcie konfekcie tak pre zahraničné trhy, ako aj pre domáci trh. Zabezpečiť kvalitu produktov u subdodávateľov výberom a hodnotením dodávateľov.
 
 Hodnoty spoločnosti
-• Čestnosť a morálnosť v podnikaní
-• Orientácia na potreby zákazníka – neustále zvyšovanie spokojnosti
-• Vysoká odbornosť a profesionalita
-• Lojalita
-• Kontinuálne zlepšovanie v oblasti kvality, environmentu, BOZP a informačnej bezpečnosti
-• Priateľské správanie sa k životnému prostrediu
-• Dodržiavanie zásad BOZP – prevenciou predchádzať úrazom a poškodeniu zdravia
-• Zabezpečenie dostupnosti, integrity a dôvernosti údajov a informácií`;
+Čestnosť a morálnosť v podnikaní
+Orientácia na potreby zákazníka – neustále zvyšovanie spokojnosti
+Vysoká odbornosť a profesionalita
+Lojalita
+Kontinuálne zlepšovanie v oblasti kvality, environmentu, BOZP a informačnej bezpečnosti
+Priateľské správanie sa k životnému prostrediu
+(Ochrana životného prostredia – minimalizovanie negatívnych vplyvov na životné prostredie, prevencia znečisťovania a dodržiavanie právnych a iných požiadaviek).
+Dodržiavanie zásad BOZP – prevenciou predchádzať úrazom a poškodeniu zdravia.
+(Ochrana zdravia pracovníkov – minimalizovanie negatívnych vplyvov pracovného prostredia, vybavenia a zariadení na zdravie pracovníkov a dodržiavanie právnych a iných požiadaviek).
+Zabezpečenie dostupnosti, integrity a dôvernosti údajov a informácií
+(Aktívny prístup k plneniu aplikovateľných požiadaviek a zlepšovaniu informačnej bezpečnosti – ochrany údajov a informácií v súlade s požiadavkami právnych predpisov, zákazníkov a vedenia spoločnosti stanovených v interných predpisoch)`;
 
 const transportRulesText = `Prepravný poriadok cestnej nákladnej dopravy
 
+V Prešove, 15.3.2013
+
 Gemor Fashion, s. r. o., so sídlom na Košickej 44, 08001 Prešov, podľa § 4 zákona Národnej rady Slovenskej republiky č. 56/2012 Z. z. o cestnej doprave v znení neskorších predpisov.
 
-Základné ustanovenia:
-• Tento prepravný poriadok obsahuje prepravné podmienky dopravcu potrebné na uzavretie prepravnej zmluvy v zmysle Obchodného zákonníka a občianskeho zákonníka v platnom znení.
+vydáva
 
-• Prepravou podľa tohto prepravného poriadku je premiestnenie vecí, nákladov, priemyselných tovarov a iných požadovaných druhov tovarov v medzinárodnej a vnútroštátnej cestnej nákladnej doprave.
+PREPRAVNÝ PORIADOK CESTNEJ NÁKLADNEJ DOPRAVY
 
-• Dopravca vykonáva nákladnú cestnú dopravu:
-  - vnútroštátna cestná nákladná doprava
-  - medzinárodná cestná nákladná doprava`;
+Oddiel I
+
+Základné ustanovenia
+
+Článok 1
+Úvodné ustanovenia
+
+Tento prepravný poriadok obsahuje prepravné podmienky dopravcu potrebné na uzavretie prepravnej zmluvy v zmysle Obchodného zákonníka a občianskeho zákonníka v platnom znení.
+Dopravcom podľa tohto prepravného poriadku je Gemor Fashion, s. r. o., so sídlom na Košickej 44, 08001 Prešov, ktorá podniká v cestnej nákladnej doprave na základe rozhodnutia obvodného úradu pre cestnú dopravu a pozemné komunikácie v Prešove o udelený povolenia na výkon povolania prevádzkovateľa nákladnej cestnej dopravy, zo dňa 14.3.2013.
+Prepravou podľa tohto prepravného poriadku je premiestnenie vecí, nákladov, priemyselných tovarov a iných požadovaných druhov tovarov v medzinárodnej a vnútroštátnej cestnej nákladnej doprave.
+
+Článok 2
+Druh prevádzkovanej cestnej dopravy a rozsah poskytovaných dopravných služieb
+
+Dopravca vykonáva nákladnú cestnú dopravu v tomto rozsahu
+a. vnútroštátna cestná nákladná doprava,
+b. medzinárodná cestná nákladná doprava.
+Charakter vykonávanej nákladnej cestnej dopravy
+a. vozové zásielky,
+b. kusové zásielky.
+Za vozové zásielky sa považujú zásielky prepravované jednému prepravcovi (odosielateľovi alebo príjemcovi) jednou jazdou vozidla, ak ich hmotnosť je vyššia ako 2500 kg alebo bez zreteľa na jej hmotnosť:
+a. ak je ňou využitá užitočná hmotnosť alebo ložný priestor použitého vozidla,
+b. ak sa podľa dohody s prepravcom vykonáva preprava zásielky zvláštnou samostatnou jazdou vozidla alebo preto, že povaha zásielky, prípadne vykonanie prepravy v požadovanej lehote si to vyžaduje,
+c. ak sa nakladá alebo vykladá zásielka z prevádzkových dôvodov na dvoch alebo viacerých miestach. O jednu jazdu vozidla ide aj vtedy, ak dopravca z prevádzkových dôvodov preložil náklad na iné vozidlo.
+Za dokládku sa považuje zásielka prepravovaná spoločne s inými zásielkami alebo pri takej jazde vozidla, ktorá by sa inak musela vykonať bez nákladu.
+
+Článok 3
+Vymedzenie prepravovaných vecí dopravcom
+
+Dopravca vzhľadom na svoju terajšiu technickú základňu prednostne prepravuje vozové zásielky, ale vykonáva tiež prepravu kusových zásielok.
+Druhy prepráv podľa technickej základne, najmä vozového parku
+a. preprava nákladu na paletách,
+b. preprava na ramienkach,
+c. preprava iných druhov tovarov na základe objednávok prepravcov,
+d. voľne uložené (nie na paletách).
+Iné prepravy vykonáva na základe podrobných objednávok prepravcov.
+
+Článok 4
+Veci vylúčené z prepravy
+
+Z prepravy sú vylúčené
+a. veci, ktorých preprava je zakázaná všeobecne platnými právnymi predpismi,
+b. nebezpečné veci v zmysle aktuálnej Európskej dohody o cestnej preprave nebezpečných vecí (ďalej v texte len ako „Dohoda ADR),
+c. predmety, ktoré svojimi rozmermi alebo hmotnosťou vzhľadom na užitočnú hmotnosť, rozmery vozidiel a stav pozemných komunikácií, ktorých má byť pri preprave použito, sú nevhodné na preprave vozidlom dopravcu,
+d. veci vysokej resp. ťažko vyčísliteľnej hodnoty (umelecké zbierky, starožitnosti a pod.).
+Dopravca vzhľadom na svoju terajšiu technickú základňu neprepravuje živé zvieratá.
+Dopravca nevykonáva zvlášť nadmerné a nadrozmerné prepravy, ktoré by si vyžadovali špecializovanú technickú základňu.
+Ak bola podaná k preprave zásielka, ktorá je vylúčená z prepravy alebo jej preprava je povolená za zvláštnych podmienok, bez toho aby bola táto povaha zásielky dopravcovi oznámená alebo bola prevzatá taká zásielka k preprave na podklade nesprávnych alebo neúplných údajov, je odosielateľ povinný zaplatiť pokutu vo výške rovnajúcej sa trojnásobku dohodnutého prepravného za celovozovú zásielku.
+
+Článok 5
+Podmienky pristavovania vozidiel na nakládku a vykládku a rozsah spolupráce odosielateľa a príjemcu vecí s dopravcom
+
+Dopravca ale aj odosielatelia a zasielatelia zabezpečia, aby boli zmluvne dohodnuté dopravné harmonogramy v súlade s Nariadením EP a Rady č. 561/2006 o harmonizácii niektorých právnych predpisov v sociálnej oblasti, ktoré sa týkajú cestnej dopravy a ktorým sa menia a dopĺňajú nariadenia Rady (EHS) č. 3821/85 a (ES) č. 2135/98 a zrušuje nariadenie Rady (EHS) č. 3820/85. Ide najmä o dodržiavanie doby prevádzky nakladacích miest odosielateľa a vykladacích miest príjemcu, dodržiavanie časov nakládky a vykládky tak, aby vodiči dopravcu mohli dodržiavať režim práce týkajúci sa doby jazdy, prestávok, denných a týždenných odpočinkov.
+Zásielku alebo jej časť, ktorá podľa svojej povahy vyžaduje, aby bola počas prepravy a manipulácie chránená pred poškodením alebo stratou, je odosielateľ povinný podať k preprave v riadnom obale, zodpovedajúcom podmienkam v cestnej doprave.
+Odosielateľ je povinný zabaliť riadne zásielku tiež vtedy, ak existuje nebezpečenstvo, že by bez obalu mohla počas prepravy spôsobiť pre svoje vlastnosti škodu osobám alebo na iných zásielkach a na dopravnom prostriedku, prípadne na iných zariadeniach dopravcu. Dopravca nepreskúšava, či zásielka svojou povahou vyžaduje obal, poprípade či použitý obal je riadny. Odosielateľ zodpovedá za škody, ktoré vznikli chybným alebo nedostatočným obalom počas prepravy na ostatných prepravovaných zásielkach alebo vozidle.
+Odosielateľ je povinný zaistiť, aby obaly zásielky alebo jednotlivých kusov zásielky svojimi rozmermi, konštrukciou a pevnosťou umožňovali použitie paletizačnej a mechanizačnej techniky pri ložných prácach a preprave.
+Odosielateľ je povinný označiť zásielku alebo jej jednotlivé kusy, ak to predpisuje tento prepravný poriadok alebo je to potrebné pre uľahčenie manipulácie so zásielkou alebo pre odstránenie nebezpečenstva jej poškodenia prípadne jej zámeny. Pri preprave kusových zásielok je odosielateľ povinný každú zásielku zreteľne a nezmazateľne označiť adresou odosielateľa a príjemcu. Pri označovaní zásielok obsahujúcich nebezpečné veci odosielateľ je povinný dodržať ustanovenia Európskej dohody o medzinárodnej cestnej preprave nebezpečných vecí (ADR).
+Pokiaľ povaha zásielky vyžaduje, aby s ňou bolo počas nakládky, prepravy a vykládky určitým spôsobom zachádzané alebo aby bola ukladaná v určitej polohe, je odosielateľ povinný označiť každý kus zásielky manipulačnou značkou pre označovanie prepravných obalov podľa platných Slovenských technických noriem (STN) prípade iných noriem (napr. IMO ak zásielka bude prepravovaná aj námornou dopravou).
+Ak zistí dopravca pri prevzatí zásielky, že zásielka nevyhovuje podmienkam na balenie a označovanie tovaru, prepravu odmietne; ak odosielateľ výhradu dopravcu k baleniu a označovaniu zásielky zapísanú v nákladnom liste alebo inom prepravnom doklade potvrdí, môže dopravca zásielku prevziať k preprave.
+Dopravca je oprávnený kedykoľvek preskúmať, či zodpovedá zásielka zápisom prepravcu v prepravných dokladoch (napr. dodacom liste, nákladnom liste). Preskúmanie zásielky na mieste nakládky alebo vykládky sa vykoná v prítomnosti najmenej jednej osoby, ktorá nie je pracovníkom dopravcu.
+Ak zistí dopravca ešte pred výjazdom vozidla z miesta nakládky, že k preprave bola prijatá zásielka vylúčená z prepravy, je povinný ju vrátiť odosielateľovi a odosielateľ je povinný ju prevziať späť.
+Ak sa zistí pri preberaní zásielky taká chyba, že by jej prepravou mohla byť spôsobená škoda na vozidle alebo na spolu prepravovanej zásielke, je dopravca oprávnený odmietnuť prijatie zásielky k preprave, ak bola chyba zistená až počas prepravy, jazdu preruší. Pri prerušení jazdy postupuje dopravca ako pri ostatných prekážkach pri preprave.
+Odosielateľ zásielky je povinný dopravcovi odovzdať zásielku v stave spôsobilom na prepravu po pozemných komunikáciách. Ak zásielka nie je spôsobilá na prepravu alebo sa zistila jej chyba podľa ods. 10, dopravca môže jej prijatie na prepravu odmietnuť. Náklady spojené s pristavením vozidla na nakládku, zdržaním vozidla pri nakládke alebo náklady spojené s prerušením prepravy podľa od. 10 je povinný odosielateľ zásielky dopravcovi uhradiť.
+Ak zásielka je zložená z veľkého počtu kusov, je dopravca povinný zisťovať ich počet, len vtedy ak to bolo s odosielateľom dohodnuté v prepravnej zmluve. Výsledok preskúmania je dopravca povinný zaznamenávať v nákladnom liste alebo vyhotoviť zápis.
+Hmotnosťou zásielky sa rozumie hmotnosť nákladu vrátane paliet, prepravných skríň, kontejnerov a pod. a s manipulačnými a prepravnými pomôckami odosielateľa prevzatými zároveň so zásielkou.
+Hmotnosť zásielky zisťuje odosielateľ a zodpovedá za tento údaj, ktorý sa uvádza v nákladnom liste alebo v iných sprievodných dokladoch.
+Dopravca je oprávnený kedykoľvek preskúmať hmotnosť zásielky, hlavne ak má pochybnosti o správnosti tohto údaju zo strany odosielateľa. Hmotnosť zisťuje úradným vážením alebo výpočtom, ak je množstvo nákladu udané počtom jednotlivých rovnakých kusov alebo počtom merných jednotiek a hmotnosť jedného kusa zásielky alebo mernej jednotky je známa, prípadne zistená vážením.
+Spôsob preskúmania hmotnosti a výsledok preskúmania zaznamenáva dopravca na všetky diely nákladného listu alebo iného prepravného dokladu, ktoré sú pri preskúmaní k dispozícii.
+Odosielateľ hradí náklady spojené so zisťovaním hmotnosti zásielky (napr. úradné váženie a pod.) ak o zistenie hmotnosti požiadal dopravcu v prepravnej zmluve alebo ak sa odlišuje hmotnosť zásielky zistená dopravcom o viac ako 3 % od hmotnosti uvedenej odosielateľom.
+Ak o zistenie hmotnosti zásielky požiadal príjemca, je tiež povinný hradiť náklady spojené so zisťovaním hmotnosti zásielky.
+Odosielateľ v SR si je vedomý, že ak uvedie bez vedomia vodiča vozidla alebo jeho prevádzkovateľa, pri nakladaní tovaru prekročí najväčšiu prípustnú celkovú hmotnosť vozidla, najväčšiu prípustnú hmotnosť jazdnej súpravy, najväčšiu prípustnú celkovú hmotnosť prípojného vozidla alebo najväčšiu prípustnú hmotnosť pripadajúcu na nápravy vozidla, môže byť podľa zákona NR SR č. 8/2009 Z. z. o cestnej premávke v znení neskorších predpisov sankcionovaný zo strany príslušného policajného orgánu.
+Ak dopravca zistí prekročenie dovolenej hmotnosti nákladu resp. jeho zlé rozloženie zavinené odosielateľom ešte v mieste odoslania, je odosielateľ povinný vykonať vyloženie časti zásielky resp. jej preloženie. Ak to dopravca zistí až počas prepravy napr. z dôvodu nesprávnych údajov o hmotnosti zásielky, je oprávnený vykonať vyloženie časti zásielky resp. jej preloženie na účet a nebezpečie odosielateľa zásielky.
+Odosielateľ je povinný presne špecifikovať v prepravnej zmluve miesto nakládky a vykládky (presnú adresu) a tiež oznámiť dopravcovi prípadne obmedzenia pre vjazd určitých nákladných vozidiel resp. v určitom čase na miesto nakládky resp. vykládky.
+Nakládku vo všeobecnosti zabezpečuje odosielateľ a vykládku príjemca zásielky, pokiaľ sa dopravca s prepravcom nedohodol inak.
+Nakladanie a skladanie nákladu na ceste je dovolené v SR len vtedy, ak to nemožno urobiť mimo cesty. Náklad sa musí zložiť a naložiť čo najrýchlejšie a tak, aby nebola ohrozená bezpečnosť cestnej premávky.
+Osádka vozidla z hľadiska prepravnej zmluvy nemá povinnosť zabezpečovať nakládku a vykládku vozidla. Dopravca vykoná nakládku alebo vykládku len v prípade, ak má k tomu potrebné prevádzkové zariadenie a pracovníkov a je to v prepravnej zmluve výslovne dohodnuté a za dohodnutý príplatok k cene za prepravu.
+Odosielateľ je povinný vykonať včas všetky opatrenia nutné k plynulej nakládke a k ochrane zásielky pred poškodením. Prepravca (odosielateľ a príjemca) je povinný zabezpečiť podmienky pre bezpečnosť práce a pre hospodárne využitie vozidiel dopravcu.
+Vo všeobecnosti za upevnenie nákladu na vozidle zodpovedá prepravca (odosielateľ), lebo ten má patričné znalosti týkajúce sa zásielky. Odosielateľ zásielky je povinný poskytnúť presné informácie o zásielke týkajúce sa hmotnosti a rozmerov jednotlivých kusov.
+Vodič (zástupca dopravcu) je povinný sa pri nakládke zúčastniť a prípadne usmerniť rozloženie nákladu na vozidle napr. z hľadiska rovnomerného zaťaženia náprav vozidla prepravovaným tovarom a z hľadiska toho aby pri preprave nebola ohrozená bezpečnosť a plynulosť cestnej premávky.
+Ak zabezpečuje nakládku a vykládku vozidla prepravca, je povinný dbať, aby nedošlo k poškodeniu vozidla a iných zariadení dopravcu. Hlavne nie je dovolené spúšťať ťažšie náklady z väčšej výšky na vozidlo.
+Ak dôjde k väčšiemu znečisteniu ložného priestoru vozidla pri nakládke, vykládke alebo prepravovaným nákladom, je prepravca povinný zaistiť po vyložení zásielky a pri opakovaných prepravách po ukončení poslednej vykládky na vlastné náklady jeho vyčistenie.
+Ak je nutné vykonať dezinfekciu vozidla, zabezpečuje ju dopravca. Náklady s dezinfekciou spojené hradí prepravca, ktorého zásielka spôsobila nutnosť dezinfekcie.
+Z dôvodu poškodenia zásielky pri preprave môže príjemca odmietnuť prijatie zásielky alebo jej časti len vtedy, ak sa zmenil poškodením stav zásielky do tej miery, že nie je možné ju použiť k pôvodnému účelu.
+Výhrady voči spôsobu nakládky, prekládky a vykládky dopravca (člen osádky vozidla) uplatní voči odosielateľovi, príjemcovi alebo iným osobám písomnou formou napríklad do nákladného listu.
+Za čas zdržania dopravcu pri nakládke alebo vykládke sa považuje čas od požadovaného času pristavenia vozidla dopravcu na nakládku alebo vykládku až po začatie nakládky alebo vykládky a každé dopravcom nezavinené prerušenie týchto prác vrátane vystavenie prepravných dokladov k zásielke.
+
+Oddiel II
+
+Spôsob uzavretia a platnosť zmluvy o preprave vecí vo vnútroštátnej cestnej nákladnej doprave
+
+Článok 6
+Základné ustanovenie k zmluve o preprave vecí vo vnútroštátnej cestnej nákladnej doprave
+
+Ak si prepravu u dopravcu objedná podnikateľský subjekt a dôjde k uzavretiu zmluvy o preprave bude sa riadiť ustanoveniami §§ 610-629 o zmluve o preprave vecí podľa zákona č. 513/1991 Zb. Obchodný zákonník v znení neskorších predpisov.
+Zmluvou o preprave veci sa dopravca zaväzuje odosielateľovi, že prepraví vec (zásielku) z určitého miesta (miesto odoslania) do určitého iného miesta (miesto určenia), a odosielateľ sa zaväzuje zaplatiť mu odplatu (prepravné).
+Dopravca je oprávnený požadovať, aby mu odosielateľ potvrdil požadovanú prepravu v prepravnom doklade, a odosielateľ je oprávnený požadovať, aby mu dopravca písomne potvrdil prevzatie zásielky.
+Ak sú na vykonanie prepravy potrebné osobitné listiny, je odosielateľ povinný odovzdať ich dopravcovi najneskôr pri odovzdaní zásielky na prepravu. Odosielateľ zodpovedá za škodu spôsobenú dopravcovi neodovzdaním týchto listín alebo ich nesprávnosťou.
+Ak nevyplýva zo zmluvy niečo iné, zmluva zaniká, ak odosielateľ nepožiadal dopravcu o prevzatie zásielky v čase určenom v zmluve, inak do šiestich mesiacov od uzavretia zmluvy.
+Dopravca je povinný prepravu vykonať do miesta určenia s odbornou starostlivosťou v dohodnutej lehote, inak bez zbytočného odkladu.
+Ak je dopravcovi známy príjemca zásielky, je povinný doručiť mu zásielku, alebo ak má podľa zmluvy príjemca zásielku v mieste určenia vyzdvihnúť, oznámiť mu ukončenie prepravy.
+Dokiaľ dopravca zásielku nevydal príjemcovi, je odosielateľ oprávnený požadovať, aby preprava bola prerušená a zásielka mu bola vrátená, alebo aby s ňou bolo naložené inak, a uhradí účelne vynaložené náklady s tým spojené.
+Ak zmluva určuje, že pred vydaním zásielky dopravca vyberie od príjemcu určitú peňažnú sumu (zásielka na dobierku) alebo uskutoční iný inkasný úkon, platia primerane ustanovenia o bankovom dokumentárnom inkase.
+Ak si prepravu vecí objedná u dopravcu fyzická osoba nepodnikateľ, dôjde k uzavretiu zmluvy o preprave nákladu podľa §765 – 773 zákona č. 40/1964 Zb. Občiansky zákonník v znení neskorších predpisov.
+
+Článok 7
+Povinnosti objednávateľa prepravy a príjemcu zásielky
+
+Objednávateľ prepravy najčastejšie odosielateľ je povinný poskytnúť dopravcovi správne údaje o obsahu zásielky a jeho povahe a zodpovedá za škodu spôsobenú dopravcovi porušením tejto povinnosti.
+Odosielateľ je povinný prepravu u dopravcu si objednať. Postačuje aj forma objednávky e-mailom, faxom prípadne telefonicky, ak bude následne vystavená písomná forma objednávky pokiaľ sa dopravca s odosielateľom nedohodnú ináč.
+Objednávka prepravy musí obsahovať údaje potrebné na realizáciu prepravy a vystavenie faktúry podľa platnej legislatívy.
+Objednávka prepravy musí byť podaná tak, aby medzi dňom prevzatia objednávky dopravcom a dňom požadovanej prepravy uplynuli dva pracovné dni pokiaľ nebolo dohodnuté inak.
+Prepravná zmluva vzniká medzi objednávateľom (odosielateľom alebo príjemcom) a dopravcom prijatím objednávky, prevzatím zásielky k preprave, alebo ak ide o prepravu, ktorú nie je potrebné objednávať tak započatím prepravy.
+Dopravcovi prislúcha dohodnutá odplata alebo ak nebola dohodnutá, odplata obvyklá v čase uzavretia zmluvy s prihliadnutím na obsah záväzku dopravcu.
+Dopravcovi vzniká nárok na prepravné po vykonaní prepravy do miesta určenia, ak zmluva neurčuje za rozhodnú inú cenu.
+Dopravca má na zabezpečenie svojich nárokov vyplývajúcich zo zmluvy zádržné právo k zásielke, dokiaľ s ňou môže nakladať.
+
+Článok 8
+Zodpovednosť dopravcu za škodu na zásielke a za nedodržanie podmienok prepravy
+
+Dopravca zodpovedá za škodu na zásielke, ktorá vznikla po jej prevzatí dopravcom až do jej vydania príjemcovi, ibaže ju dopravca nemohol odvrátiť pri vynaložení odbornej starostlivosti.
+Za škodu na zásielke však dopravca nezodpovedá, ak preukáže, že bola spôsobená:
+a. odosielateľom, príjemcom alebo vlastníkom zásielky,
+b. vadou alebo prirodzenou povahou obsahu zásielky včítane obvyklého úbytku,
+c. okolnosťou, ktorú dopravca nemohol odvrátiť (prípady vyššej moci),
+d. vadným obalom, na ktorý dopravca upozornil odosielateľa pri prevzatí zásielky na prepravu.
+Dopravca je povinný vykonať prepravu s odbornou starostlivosťou a v určenej lehote. Za iné škody z nákladnej prepravy, ako sú škody na prepravovanej zásielke, zodpovedá dopravca, len ak boli spôsobené prekročením dodacej lehoty.
+Právo na náhradu škody musí odosielateľ uplatniť u dopravcu len písomne, pričom svoje požiadavky musí zdôvodniť.
+Právo na náhradu škody musí odosielateľ uplatniť u dopravcu do šiestich mesiacov od vydania zásielky príjemcovi alebo ak k vydaniu zásielky nedošlo, do šiestich mesiacov od prevzatia zásielky na prepravu, inak právo zanikne.
+
+Článok 9
+Podmienky zmeny prepravnej zmluvy a odstúpenia od zmluvy
+
+Až do vydania zásielky môže odosielateľ požadovať, aby doprava bola prerušená a zásielka mu bola vrátená, alebo aby s ňou bolo naložené inak po dohode s dopravcom a odosielateľ je povinný uhradiť účelne vynaložené náklady s týmto spojené.
+Ak po dojednaní prepravnej zmluvy zanikne potreba prepravy, je odosielateľ povinný oznámiť to bez meškania dopravcovi.
+Ak dopravca nemôže vykonať dohodnutú prepravu alebo ju nemôže vykonať za dohodnutých podmienok alebo podmienok stanovených týmto prepravným poriadkom, je povinný to bez meškania oznámiť odosielateľovi.
+Ak nie je možno zásielku vydať príjemcovi ani vrátiť odosielateľovi, obstará dopravca jej uloženie; o uložení zásielky dopravca bez meškania vyrozumie odosielateľa.
+
+Článok 10
+Prepravné listiny v nákladnej cestnej doprave
+
+Prepravná listina ako prepravný doklad sprevádza zásielku až do jej vydania, prípadne likvidácie.
+Prepravná listina musí obsahovať najmenej tieto údaje:
+a. názov (meno) odosielateľa a príjemcu,
+b. obvyklé pomenovanie obsahu zásielky a jej obalu,
+c. počet kusov,
+d. celkovú hmotnosť zásielky,
+e. miesto nakládky a miesto vykládky,
+f. dátum a potvrdenie prevzatia zásielky dopravcom a príjemcom,
+g. miesto pre výhrady dopravcu.
+Dopravca a prepravcovia (odosielateľ a príjemca) zodpovedajú za správnosť a úplnosť údajov, ktoré zapisujú do prepravnej listiny.
+
+Oddiel III
+
+Záverečné ustanovenia
+
+Článok 11
+Reklamačné konanie
+
+Reklamačné lehoty a premlčacie doby na uplatňovanie nárokov odosielateľa alebo príjemcu vyplývajúce z prepravnej zmluvy s dopravcom sú uvedené pre vnútroštátnu cestnú nákladnú dopravu vykonávanú v Slovenskej republike v Obchodnom zákonníku a Občianskom zákonníku.
+Oprávnený (prepravca alebo zasielateľ) musí reklamovať u dopravcu všetky práva vyplývajúce z prepravy písomne.
+Sťažnosti a reklamácie na plnenie záväzkov z prepravného poriadku a ich vybavovanie dopravcom podľa reklamačného poriadku preskúmava Slovenská obchodná inšpekcia.
+
+Článok 12
+Zverejnenie prepravného poriadku cestnej nákladnej dopravy a jeho platnosť
+
+Podľa zákona NR SR č. 56/2012 Z. z. o cestnej doprave dopravca zverejnil tento prepravný poriadok na svojom webovom sídle (gemor.sk) a je k dispozícií aj v sídle dopravcu.
+Tento prepravný poriadok je platný od 15.3.2013.
+Podľa zákona NR SR č. 56/2012 Z. z. o cestnej doprave zverejnený prepravný poriadok je súčasťou návrhu dopravcu na uzavretie prepravnej zmluvy a po jej uzatvorení je jeho obsah súčasťou zmluvných práv a povinností účastníkov zmluvy.
+Objednávateľ prepravy (prepravca) je pred podpísaním zmluvy o preprave vecí resp. nákladu povinný sa s týmto prepravným poriadkom oboznámiť.
+
+Článok 13
+Zmeny v prepravnom poriadku cestnej nákladnej dopravy
+
+Všetky zmeny a doplnky prepravného poriadku sú platné dňom ich zverejnenia a sprístupnenia na webovom sídle dopravcu.
+Ak bude prepravný poriadok podstatne zmenený alebo podstatne doplnený, dopravca zabezpečí jeho zverejnenie a sprístupnenie v úplnom znení.
+
+V Prešove, dňa 15.3.2013
+Ing. Matúš Murajda
+riaditeľ spoločnosti
+
+Schválené VZ firmy GEMOR Fashion s.r.o. zo dňa 15.3.2013`;
 
 export default function Documents() {
   return (
@@ -55,10 +241,10 @@ export default function Documents() {
         <div className="bg-black text-white py-12 px-6">
           <div className="max-w-7xl mx-auto">
             <h1 className="text-2xl md:text-3xl font-medium tracking-wide">
-              DOCUMENTS
+              DOKUMENTY
             </h1>
             <p className="mt-2 text-gray-400">
-              Legal documents, certifications, and company resources
+              Právne dokumenty, certifikácie a firemné zdroje
             </p>
           </div>
         </div>
@@ -72,8 +258,8 @@ export default function Documents() {
                     <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                   </div>
                   <div className="text-left">
-                    <h3 className="font-semibold text-foreground">EU Innovation Project</h3>
-                    <p className="text-sm text-muted-foreground">Operačný program Výskum a inovácie</p>
+                    <h3 className="font-semibold text-foreground">Operačný program Výskum a inovácie</h3>
+                    <p className="text-sm text-muted-foreground">EU Innovation Project</p>
                   </div>
                 </div>
               </AccordionTrigger>
@@ -106,7 +292,7 @@ export default function Documents() {
                     <Shield className="w-5 h-5 text-green-600 dark:text-green-400" />
                   </div>
                   <div className="text-left">
-                    <h3 className="font-semibold text-foreground">Quality Policy</h3>
+                    <h3 className="font-semibold text-foreground">Politika Kvality & BOZP</h3>
                     <p className="text-sm text-muted-foreground">Internal Quality & Safety Directive</p>
                   </div>
                 </div>
@@ -131,7 +317,10 @@ export default function Documents() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="pb-6">
-                <div className="text-foreground whitespace-pre-line leading-relaxed">
+                <div 
+                  className="text-foreground whitespace-pre-line leading-relaxed max-h-[400px] overflow-y-auto border border-border rounded-md p-4 bg-muted/30"
+                  data-testid="transport-rules-content"
+                >
                   {transportRulesText}
                 </div>
               </AccordionContent>
