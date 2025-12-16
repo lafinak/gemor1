@@ -8,6 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import jacketsImage from "@assets/Snímka_obrazovky_2025-12-15_225041_1765837566945.png";
 import goretexLogo from "@assets/Naša_spoločnosť_pracuje_s_materiálom_GORE-TEX_a_využíva_softv_1765837566942.webp";
 import aqapLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843723521.webp";
+import alpineJacketImage from "@assets/generated_images/black_hardshell_gore-tex_jacket.png";
+import tatraPantsImage from "@assets/generated_images/black_waterproof_hiking_pants.png";
+import hoodieImage from "@assets/generated_images/gray_technical_fleece_hoodie.png";
 
 const categories = [
   {
@@ -57,7 +60,7 @@ const productItems: ProductItem[] = [
     status: "Skladom",
     statusType: "available",
     category: "Outdoor & Gore-Tex",
-    imageUrl: goretexLogo,
+    imageUrl: alpineJacketImage,
   },
   {
     id: "tatra-storm-pants",
@@ -66,7 +69,16 @@ const productItems: ProductItem[] = [
     status: "Skladom",
     statusType: "available",
     category: "Outdoor & Gore-Tex",
-    imageUrl: goretexLogo,
+    imageUrl: tatraPantsImage,
+  },
+  {
+    id: "alpine-tech-hoodie",
+    name: "Alpine Tech Hoodie",
+    price: "189.00 €",
+    status: "Skladom",
+    statusType: "available",
+    category: "Outdoor & Gore-Tex",
+    imageUrl: hoodieImage,
   },
   {
     id: "combat-operator-shirt",

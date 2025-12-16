@@ -9,6 +9,9 @@ import { ArrowLeft, Shield, Layers, Award, CheckCircle } from "lucide-react";
 import jacketsImage from "@assets/Snímka_obrazovky_2025-12-15_225041_1765837566945.png";
 import goretexLogo from "@assets/Naša_spoločnosť_pracuje_s_materiálom_GORE-TEX_a_využíva_softv_1765837566942.webp";
 import aqapLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843723521.webp";
+import alpineJacketImage from "@assets/generated_images/black_hardshell_gore-tex_jacket.png";
+import tatraPantsImage from "@assets/generated_images/black_waterproof_hiking_pants.png";
+import hoodieImage from "@assets/generated_images/gray_technical_fleece_hoodie.png";
 
 interface ProductSpec {
   label: string;
@@ -41,7 +44,7 @@ const productsData: Record<string, ProductData> = {
     status: "Skladom",
     statusType: "available",
     description: "Vlajková loď našej civilnej kolekcie. 3-vrstvový laminát do najťažších podmienok.",
-    imageUrl: goretexLogo,
+    imageUrl: alpineJacketImage,
     material: "GORE-TEX 3L Pro Shell",
     certification: "Vodný stĺpec > 28,000 mm / RET < 6",
     features: [
@@ -68,7 +71,7 @@ const productsData: Record<string, ProductData> = {
     status: "Skladom",
     statusType: "available",
     description: "Ľahké a odolné nohavice pre náročné horské podmienky. Ideálne pre alpinizmus a skialpinizmus.",
-    imageUrl: goretexLogo,
+    imageUrl: tatraPantsImage,
     material: "GORE-TEX Paclite Plus",
     features: [
       "Ľahké a zbaliteľné",
@@ -136,6 +139,32 @@ const productsData: Record<string, ProductData> = {
       { label: "Vonkajšia vrstva", value: "Nomex®" },
       { label: "Membrána", value: "GORE-TEX® CROSSTECH®" },
       { label: "Termálna bariéra", value: "Áno" },
+      { label: "Krajina výroby", value: "Slovensko" },
+    ],
+  },
+  "alpine-tech-hoodie": {
+    id: "alpine-tech-hoodie",
+    name: "Alpine Tech Hoodie",
+    category: "OUTDOOR & GORE-TEX PROGRAM",
+    categorySlug: "goretex-program",
+    price: "189.00 €",
+    status: "Skladom",
+    statusType: "available",
+    description: "Technická mikina s kapucňou pre aktívny pohyb v horách. Ideálna ako stredná vrstva.",
+    imageUrl: hoodieImage,
+    material: "Polartec Power Grid",
+    features: [
+      "Rýchloschnúci materiál",
+      "Výborná priedušnosť",
+      "Elastické manžety",
+      "Kapucňa kompatibilná s prilbou",
+      "Vrecko na zips na hrudi",
+    ],
+    specs: [
+      { label: "Materiál", value: "Polartec Power Grid" },
+      { label: "Hmotnosť", value: "~280g (veľkosť M)" },
+      { label: "Priedušnosť", value: "Vysoká" },
+      { label: "Použitie", value: "Stredná vrstva" },
       { label: "Krajina výroby", value: "Slovensko" },
     ],
   },
