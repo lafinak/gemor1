@@ -1,84 +1,36 @@
-import { useState } from "react";
 import Header from "@/components/Header";
-import ProductCard from "@/components/ProductCard";
+import B2BProductCard from "@/components/B2BProductCard";
 import Footer from "@/components/Footer";
-import { ChevronDown } from "lucide-react";
 
-import jacketBlack from "@assets/generated_images/black_tactical_gore-tex_jacket.png";
-import jacketOlive from "@assets/generated_images/olive_tactical_softshell_jacket.png";
-import backpack from "@assets/generated_images/grey_tactical_assault_backpack.png";
-import pants from "@assets/generated_images/multicam_tactical_combat_pants.png";
+import jacketsImage from "@assets/Snímka_obrazovky_2025-12-15_225041_1765837566945.png";
+import goretexLogo from "@assets/Naša_spoločnosť_pracuje_s_materiálom_GORE-TEX_a_využíva_softv_1765837566942.webp";
+import aqapLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843723521.webp";
 
-const allProducts = [
+const products = [
   {
-    id: "alpha-jacket-gen2",
-    name: "Alpha Jacket Gen 2.2 Men's",
-    description: "Durable waterproof/breathable shell jacket.",
-    price: 1250,
-    imageUrl: jacketBlack,
-    colorSwatches: [jacketBlack, jacketOlive, pants],
+    id: "zachranne-zlozky",
+    category: "VÝROBA PRE ZÁCHRANNÉ ZLOŽKY",
+    title: "Zásahové a Služobné Odevy",
+    description: "Komplexná výroba uniforiem pre HaZZ, Políciu a Záchranné služby.",
+    imageUrl: jacketsImage,
   },
   {
-    id: "alpha-lt-jacket",
-    name: "Alpha LT Jacket Gen 2.2 Men's",
-    description: "Light and packable waterproof/breathable shell jacket.",
-    price: 1040,
-    imageUrl: jacketOlive,
-    colorSwatches: [jacketOlive, jacketBlack],
+    id: "goretex-program",
+    category: "OUTDOOR & GORE-TEX PROGRAM",
+    title: "Membránové Odevy (Hardshell)",
+    description: "Licencovaná výroba nepremokavých odevov z materiálov GORE-TEX.",
+    imageUrl: goretexLogo,
   },
   {
-    id: "alpha-jacket-multicam",
-    name: "Alpha Jacket Gen 2.1 MultiCam Men's",
-    description: "Durable waterproof/breathable shell jacket.",
-    price: 1550,
-    imageUrl: pants,
-    colorSwatches: [pants, jacketBlack],
-  },
-  {
-    id: "alpha-lt-multicam",
-    name: "Alpha LT Jacket Gen 2.1 MultiCam Men's",
-    description: "Light and packable waterproof/breathable shell jacket.",
-    price: 1370,
-    imageUrl: pants,
-    colorSwatches: [pants],
-  },
-  {
-    id: "alpha-pant-gen2",
-    name: "Alpha Pant Gen 2 Men's",
-    description: "Durable waterproof/breathable shell pant.",
-    price: 990,
-    imageUrl: jacketBlack,
-    colorSwatches: [jacketBlack, jacketOlive, pants],
-  },
-  {
-    id: "alpha-lt-pant",
-    name: "Alpha LT Pant Gen 2.2 Men's",
-    description: "Light and packable shell pant.",
-    price: 870,
-    imageUrl: jacketOlive,
-    colorSwatches: [jacketOlive, jacketBlack, pants],
-  },
-  {
-    id: "alpha-bib-pant",
-    name: "Alpha Bib Pant Gen 2 Men's",
-    description: "Durable waterproof/breathable bib shell pant.",
-    price: 1040,
-    imageUrl: backpack,
-    colorSwatches: [backpack, jacketBlack],
-  },
-  {
-    id: "alpha-pant-multicam",
-    name: "Alpha Pant Gen 2 MultiCam Men's",
-    description: "Durable waterproof/breathable shell pant.",
-    price: 1160,
-    imageUrl: pants,
-    colorSwatches: [pants],
+    id: "takticka-vystroj",
+    category: "TAKTICKÁ VÝSTROJ (NATO)",
+    title: "Bojové Uniformy (Combat)",
+    description: "Výroba podľa vojenských špecifikácií a noriem AQAP 2110.",
+    imageUrl: aqapLogo,
   },
 ];
 
 export default function Products() {
-  const [sortOpen, setSortOpen] = useState(false);
-
   return (
     <div className="min-h-screen bg-white dark:bg-background">
       <Header currentPath="/products" />
@@ -86,55 +38,34 @@ export default function Products() {
       <main className="pt-14">
         <div className="relative bg-black text-white">
           <div 
-            className="absolute inset-0 bg-cover bg-center opacity-40"
+            className="absolute inset-0 bg-cover bg-center opacity-30"
             style={{
-              backgroundImage: `url(${jacketBlack})`,
+              backgroundImage: `url(${jacketsImage})`,
             }}
           />
-          <div className="relative max-w-7xl mx-auto px-6 py-12">
-            <p className="text-sm text-gray-400 mb-2">Gemor &gt;</p>
-            <h1 className="text-2xl md:text-3xl font-medium tracking-wide">
-              WET WEATHER PROTECTION
+          <div className="relative max-w-7xl mx-auto px-6 py-16">
+            <p className="text-sm text-gray-400 mb-2 tracking-wider">GEMOR FASHION</p>
+            <h1 className="text-2xl md:text-4xl font-medium tracking-wide mb-4">
+              VÝROBNÝ PROGRAM
             </h1>
-          </div>
-        </div>
-
-        <div className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-background">
-          <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-6 text-sm">
-              <span className="text-muted-foreground">
-                {allProducts.length} Items
-              </span>
-              <button className="flex items-center gap-1 text-foreground hover:text-muted-foreground transition-colors">
-                Properties <ChevronDown className="w-4 h-4" />
-              </button>
-              <button className="flex items-center gap-1 text-foreground hover:text-muted-foreground transition-colors">
-                Colours <ChevronDown className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="relative">
-              <button 
-                className="flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                onClick={() => setSortOpen(!sortOpen)}
-              >
-                Sort <ChevronDown className="w-4 h-4" />
-              </button>
-            </div>
+            <p className="text-gray-300 max-w-xl">
+              Profesionálna konfekcia pre ozbrojené zložky, záchranné služby a priemysel. 
+              Certifikovaná výroba podľa NATO a ISO noriem.
+            </p>
           </div>
         </div>
 
         <div className="bg-white dark:bg-background">
-          <div className="max-w-7xl mx-auto px-6 py-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
-              {allProducts.map((product) => (
-                <ProductCard
+          <div className="max-w-7xl mx-auto px-6 py-16">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {products.map((product) => (
+                <B2BProductCard
                   key={product.id}
                   id={product.id}
-                  name={product.name}
+                  category={product.category}
+                  title={product.title}
                   description={product.description}
-                  price={product.price}
                   imageUrl={product.imageUrl}
-                  colorSwatches={product.colorSwatches}
                 />
               ))}
             </div>
