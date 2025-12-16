@@ -1,13 +1,13 @@
+import { useState } from "react";
 import { useParams, Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, Shield, Layers, Award, CheckCircle } from "lucide-react";
+import { ArrowLeft, ShoppingCart, FileText } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 import jacketsImage from "@assets/Snímka_obrazovky_2025-12-15_225041_1765837566945.png";
-import goretexLogo from "@assets/Naša_spoločnosť_pracuje_s_materiálom_GORE-TEX_a_využíva_softv_1765837566942.webp";
 import aqapLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843723521.webp";
 import alpineJacketImage from "@assets/generated_images/black_hardshell_gore-tex_jacket.png";
 import tatraPantsImage from "@assets/generated_images/black_waterproof_hiking_pants.png";
@@ -16,6 +16,12 @@ import hoodieImage from "@assets/generated_images/gray_technical_fleece_hoodie.p
 interface ProductSpec {
   label: string;
   value: string;
+}
+
+interface ColorOption {
+  id: string;
+  name: string;
+  hex: string;
 }
 
 interface ProductData {
@@ -28,11 +34,18 @@ interface ProductData {
   statusType: "available" | "request" | "custom";
   description: string;
   imageUrl: string;
-  material: string;
-  certification?: string;
-  features: string[];
+  colors: ColorOption[];
+  sizes: string[];
   specs: ProductSpec[];
 }
+
+const defaultColors: ColorOption[] = [
+  { id: "navy", name: "Navy Blue", hex: "#1e3a5f" },
+  { id: "black", name: "Black", hex: "#1a1a1a" },
+  { id: "olive", name: "Olive", hex: "#4a5320" },
+];
+
+const defaultSizes = ["S", "M", "L", "XL", "XXL"];
 
 const productsData: Record<string, ProductData> = {
   "gemor-alpine-pro-jacket": {
@@ -43,22 +56,17 @@ const productsData: Record<string, ProductData> = {
     price: "450.00 €",
     status: "Skladom",
     statusType: "available",
-    description: "Vlajková loď našej civilnej kolekcie. 3-vrstvový laminát do najťažších podmienok.",
+    description: "Vlajková loď našej civilnej kolekcie. 3-vrstvový laminát do najťažších podmienok. Profesionálna bunda pre horských vodcov a záchranárov.",
     imageUrl: alpineJacketImage,
-    material: "GORE-TEX 3L Pro Shell",
-    certification: "Vodný stĺpec > 28,000 mm / RET < 6",
-    features: [
-      "Plne kompatibilná s prilbou",
-      "Vodotesné zipsy YKK",
-      "Zosilnené ramená",
-      "Regulovateľná kapucňa",
-      "Ventilácia pod pazuchami",
-    ],
+    colors: defaultColors,
+    sizes: defaultSizes,
     specs: [
       { label: "Materiál", value: "GORE-TEX 3L Pro Shell" },
-      { label: "Vodný stĺpec", value: "> 28,000 mm" },
+      { label: "Vodný stĺpec", value: "28,000 mm" },
       { label: "Priedušnosť (RET)", value: "< 6" },
-      { label: "Hmotnosť", value: "~520g (veľkosť M)" },
+      { label: "Váha", value: "450g" },
+      { label: "Kapucňa", value: "Kompatibilná s prilbou" },
+      { label: "Zipsy", value: "YKK Aquaguard" },
       { label: "Krajina výroby", value: "Slovensko" },
     ],
   },
@@ -72,19 +80,39 @@ const productsData: Record<string, ProductData> = {
     statusType: "available",
     description: "Ľahké a odolné nohavice pre náročné horské podmienky. Ideálne pre alpinizmus a skialpinizmus.",
     imageUrl: tatraPantsImage,
-    material: "GORE-TEX Paclite Plus",
-    features: [
-      "Ľahké a zbaliteľné",
-      "Bočné celorozopínacie zipsy pre ľahké obliekanie",
-      "Predtvarované kolená",
-      "Zosilnený sed a kolená",
-      "Integrované gamaše",
-    ],
+    colors: defaultColors,
+    sizes: defaultSizes,
     specs: [
       { label: "Materiál", value: "GORE-TEX Paclite Plus" },
-      { label: "Vodný stĺpec", value: "> 20,000 mm" },
-      { label: "Hmotnosť", value: "~320g (veľkosť M)" },
-      { label: "Zbaliteľnosť", value: "Áno (vlastné vrecko)" },
+      { label: "Vodný stĺpec", value: "20,000 mm" },
+      { label: "Váha", value: "320g" },
+      { label: "Strih", value: "Anatomický, predtvarované kolená" },
+      { label: "Bočné zipsy", value: "Celorozopínacie" },
+      { label: "Krajina výroby", value: "Slovensko" },
+    ],
+  },
+  "alpine-tech-hoodie": {
+    id: "alpine-tech-hoodie",
+    name: "Alpine Tech Hoodie",
+    category: "OUTDOOR & GORE-TEX PROGRAM",
+    categorySlug: "goretex-program",
+    price: "189.00 €",
+    status: "Skladom",
+    statusType: "available",
+    description: "Technická mikina s kapucňou pre aktívny pohyb v horách. Ideálna ako stredná vrstva.",
+    imageUrl: hoodieImage,
+    colors: [
+      { id: "grey", name: "Grey", hex: "#4a4a4a" },
+      { id: "black", name: "Black", hex: "#1a1a1a" },
+      { id: "navy", name: "Navy Blue", hex: "#1e3a5f" },
+    ],
+    sizes: defaultSizes,
+    specs: [
+      { label: "Materiál", value: "Polartec Power Grid" },
+      { label: "Váha", value: "280g" },
+      { label: "Priedušnosť", value: "Vysoká" },
+      { label: "Použitie", value: "Stredná vrstva" },
+      { label: "Kapucňa", value: "Kompatibilná s prilbou" },
       { label: "Krajina výroby", value: "Slovensko" },
     ],
   },
@@ -96,21 +124,19 @@ const productsData: Record<string, ProductData> = {
     price: "Cena na vyžiadanie",
     status: "Len pre ozbrojené zložky",
     statusType: "request",
-    description: "Určené na nosenie pod balistickú vestu. Odvádza pot, chráni pred ohňom.",
+    description: "Určené na nosenie pod balistickú vestu. Odvádza pot, chráni pred ohňom. Certifikované podľa NATO štandardov.",
     imageUrl: aqapLogo,
-    material: "No-Melt / No-Drip tkanina",
-    certification: "AQAP 2110 (NATO)",
-    features: [
-      "No-Melt / No-Drip technológia",
-      "Ochrana pred plameňom",
-      "Odvod vlhkosti od tela",
-      "Kompatibilné s balistickou vestou",
-      "Zosilnené lakťové časti",
+    colors: [
+      { id: "olive", name: "Olive", hex: "#4a5320" },
+      { id: "coyote", name: "Coyote", hex: "#8b7355" },
+      { id: "black", name: "Black", hex: "#1a1a1a" },
     ],
+    sizes: defaultSizes,
     specs: [
       { label: "Materiál", value: "No-Melt / No-Drip tkanina" },
       { label: "Certifikácia", value: "AQAP 2110 (NATO)" },
-      { label: "Ochrana", value: "Ohňovzdorná, netopiaca sa" },
+      { label: "Strih", value: "Anatomický" },
+      { label: "Ochrana", value: "Ohňovzdorná" },
       { label: "Určenie", value: "Pod balistickú vestu" },
       { label: "Krajina výroby", value: "Slovensko" },
     ],
@@ -125,46 +151,17 @@ const productsData: Record<string, ProductData> = {
     statusType: "custom",
     description: "Kompletný zásahový odev pre hasičov. Spĺňa najprísnejšie európske normy pre ochranu pred teplom a plameňom.",
     imageUrl: jacketsImage,
-    material: "Vonkajšia vrstva Nomex®, membrána GORE-TEX®, termálna bariéra",
-    certification: "EN 469:2020 (Ochranné odevy pre hasičov)",
-    features: [
-      "3-vrstvová konštrukcia",
-      "Vonkajšia vrstva Nomex®",
-      "Membrána GORE-TEX® CROSSTECH®",
-      "Termálna bariéra",
-      "Reflexné prvky 3M Scotchlite™",
+    colors: [
+      { id: "navy", name: "Navy Blue", hex: "#1e3a5f" },
+      { id: "black", name: "Black", hex: "#1a1a1a" },
     ],
+    sizes: defaultSizes,
     specs: [
       { label: "Norma", value: "EN 469:2020" },
-      { label: "Vonkajšia vrstva", value: "Nomex®" },
+      { label: "Vrstvy", value: "Nomex® / Kevlar®" },
       { label: "Membrána", value: "GORE-TEX® CROSSTECH®" },
       { label: "Termálna bariéra", value: "Áno" },
-      { label: "Krajina výroby", value: "Slovensko" },
-    ],
-  },
-  "alpine-tech-hoodie": {
-    id: "alpine-tech-hoodie",
-    name: "Alpine Tech Hoodie",
-    category: "OUTDOOR & GORE-TEX PROGRAM",
-    categorySlug: "goretex-program",
-    price: "189.00 €",
-    status: "Skladom",
-    statusType: "available",
-    description: "Technická mikina s kapucňou pre aktívny pohyb v horách. Ideálna ako stredná vrstva.",
-    imageUrl: hoodieImage,
-    material: "Polartec Power Grid",
-    features: [
-      "Rýchloschnúci materiál",
-      "Výborná priedušnosť",
-      "Elastické manžety",
-      "Kapucňa kompatibilná s prilbou",
-      "Vrecko na zips na hrudi",
-    ],
-    specs: [
-      { label: "Materiál", value: "Polartec Power Grid" },
-      { label: "Hmotnosť", value: "~280g (veľkosť M)" },
-      { label: "Priedušnosť", value: "Vysoká" },
-      { label: "Použitie", value: "Stredná vrstva" },
+      { label: "Reflex", value: "3M Scotchlite™" },
       { label: "Krajina výroby", value: "Slovensko" },
     ],
   },
@@ -173,6 +170,10 @@ const productsData: Record<string, ProductData> = {
 export default function ProductDetail() {
   const params = useParams<{ id: string }>();
   const product = productsData[params.id || ""];
+  const { toast } = useToast();
+  
+  const [selectedColor, setSelectedColor] = useState<string>(product?.colors[0]?.id || "");
+  const [selectedSize, setSelectedSize] = useState<string>("");
 
   if (!product) {
     return (
@@ -195,17 +196,27 @@ export default function ProductDetail() {
     );
   }
 
-  const getStatusBadgeVariant = () => {
-    switch (product.statusType) {
-      case "available":
-        return "default";
-      case "request":
-        return "secondary";
-      case "custom":
-        return "outline";
-      default:
-        return "secondary";
+  const isB2C = product.statusType === "available";
+
+  const handleAddToCart = () => {
+    if (!selectedSize) {
+      toast({
+        title: "Vyberte veľkosť",
+        description: "Prosím, vyberte veľkosť pred pridaním do košíka.",
+        variant: "destructive",
+      });
+      return;
     }
+    
+    const colorName = product.colors.find(c => c.id === selectedColor)?.name || "";
+    toast({
+      title: "Pridané do košíka",
+      description: `${product.name} (${colorName}, ${selectedSize})`,
+    });
+  };
+
+  const handleRequestQuote = () => {
+    window.location.href = `/contact?product=${product.categorySlug}`;
   };
 
   return (
@@ -241,94 +252,129 @@ export default function ProductDetail() {
                 <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2">
                   {product.category}
                 </p>
-                <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-wide" data-testid="text-product-name">
+                <h1 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight" data-testid="text-product-name">
                   {product.name}
                 </h1>
               </div>
 
               <div className="flex items-center gap-4 flex-wrap">
-                <span className="text-xl font-semibold text-foreground" data-testid="text-product-price">
+                <span className="text-2xl md:text-3xl font-bold text-foreground" data-testid="text-product-price">
                   {product.price}
                 </span>
-                <Badge variant={getStatusBadgeVariant()} data-testid="badge-product-status">
+                <Badge 
+                  variant={isB2C ? "default" : "secondary"} 
+                  data-testid="badge-product-status"
+                >
                   {product.status}
                 </Badge>
               </div>
 
-              <p className="text-muted-foreground leading-relaxed" data-testid="text-product-description">
+              <p className="text-muted-foreground leading-relaxed text-base" data-testid="text-product-description">
                 {product.description}
               </p>
 
-              <div className="pt-4 border-t border-border">
-                <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4 flex items-center gap-2">
-                  <Layers className="w-4 h-4" />
-                  Materiál
-                </h3>
-                <p className="text-foreground font-medium">{product.material}</p>
+              <div className="pt-4 border-t border-border space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold tracking-wider text-foreground uppercase mb-3">
+                    Farba
+                  </label>
+                  <div className="flex items-center gap-3 flex-wrap">
+                    {product.colors.map((color) => (
+                      <button
+                        key={color.id}
+                        onClick={() => setSelectedColor(color.id)}
+                        className={`group flex items-center gap-2 px-3 py-2 rounded-md border transition-all ${
+                          selectedColor === color.id
+                            ? "border-primary bg-primary/5"
+                            : "border-border hover:border-muted-foreground"
+                        }`}
+                        data-testid={`button-color-${color.id}`}
+                      >
+                        <span
+                          className="w-5 h-5 rounded-full border border-border"
+                          style={{ backgroundColor: color.hex }}
+                        />
+                        <span className={`text-sm ${selectedColor === color.id ? "text-foreground font-medium" : "text-muted-foreground"}`}>
+                          {color.name}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold tracking-wider text-foreground uppercase mb-3">
+                    Veľkosť
+                  </label>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {product.sizes.map((size) => (
+                      <button
+                        key={size}
+                        onClick={() => setSelectedSize(size)}
+                        className={`min-w-[48px] h-11 px-4 rounded-md border font-medium text-sm transition-all ${
+                          selectedSize === size
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border text-foreground hover:border-muted-foreground hover:bg-muted/50"
+                        }`}
+                        data-testid={`button-size-${size}`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {product.certification && (
-                <div className="pt-4 border-t border-border">
-                  <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4 flex items-center gap-2">
-                    <Award className="w-4 h-4" />
-                    Certifikácia
-                  </h3>
-                  <p className="text-foreground font-medium">{product.certification}</p>
-                </div>
-              )}
-
               <div className="pt-6">
-                {product.statusType === "available" ? (
-                  <Link href={`/contact?product=${product.categorySlug}`}>
-                    <Button size="lg" className="w-full" data-testid="button-order-product">
-                      Objednať produkt
-                    </Button>
-                  </Link>
+                {isB2C ? (
+                  <Button 
+                    size="lg" 
+                    className="w-full h-14 text-base font-semibold tracking-wide"
+                    onClick={handleAddToCart}
+                    data-testid="button-add-to-cart"
+                  >
+                    <ShoppingCart className="w-5 h-5 mr-2" />
+                    Pridať do košíka
+                  </Button>
                 ) : (
-                  <Link href={`/contact?product=${product.categorySlug}`}>
-                    <Button size="lg" className="w-full" data-testid="button-request-quote">
-                      Požiadať o cenovú ponuku
-                    </Button>
-                  </Link>
+                  <Button 
+                    size="lg" 
+                    variant="secondary"
+                    className="w-full h-14 text-base font-semibold tracking-wide"
+                    onClick={handleRequestQuote}
+                    data-testid="button-request-quote"
+                  >
+                    <FileText className="w-5 h-5 mr-2" />
+                    Vyžiadať cenovú ponuku
+                  </Button>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-6 flex items-center gap-2">
-                  <Shield className="w-4 h-4" />
-                  Vlastnosti
-                </h3>
-                <ul className="space-y-3">
-                  {product.features.map((feature, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <CheckCircle className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                      <span className="text-sm text-muted-foreground">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-6 flex items-center gap-2">
-                  <Layers className="w-4 h-4" />
-                  Technické špecifikácie
-                </h3>
-                <div className="space-y-3">
+          <div className="mt-16 pt-12 border-t border-border">
+            <h2 className="text-xl font-bold tracking-wide text-foreground uppercase mb-8">
+              Technické Parametre
+            </h2>
+            <div className="bg-card rounded-md border border-border overflow-hidden">
+              <table className="w-full" data-testid="table-tech-specs">
+                <tbody>
                   {product.specs.map((spec, index) => (
-                    <div key={index} className="flex justify-between gap-4 py-2 border-b border-border last:border-0">
-                      <span className="text-sm text-muted-foreground">{spec.label}</span>
-                      <span className="text-sm font-medium text-foreground text-right">{spec.value}</span>
-                    </div>
+                    <tr 
+                      key={index} 
+                      className={index % 2 === 0 ? "bg-muted/30" : "bg-card"}
+                    >
+                      <td className="px-6 py-4 text-sm font-medium text-muted-foreground w-1/3">
+                        {spec.label}
+                      </td>
+                      <td className="px-6 py-4 text-sm font-semibold text-foreground">
+                        {spec.value}
+                      </td>
+                    </tr>
                   ))}
-                </div>
-              </CardContent>
-            </Card>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="mt-12 pt-8 border-t border-border">
