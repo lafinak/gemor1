@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,30 +13,48 @@ import { useToast } from "@/hooks/use-toast";
 
 interface ContactFormProps {
   onSubmit?: (data: FormData) => void;
+  defaultInterest?: string;
 }
 
 interface FormData {
   name: string;
+  company: string;
   email: string;
+  phone: string;
   interest: string;
   message: string;
 }
 
-export default function ContactForm({ onSubmit }: ContactFormProps) {
+const interestOptions = [
+  { value: "zachranne-zlozky", label: "Zásahové a Služobné Odevy (Záchranné zložky)" },
+  { value: "goretex-program", label: "Membránové Odevy - GORE-TEX Program" },
+  { value: "takticka-vystroj", label: "Bojové Uniformy - Taktická výstroj (NATO)" },
+  { value: "velkoobchod", label: "Veľkoobchodná spolupráca" },
+  { value: "ine", label: "Iné" },
+];
+
+export default function ContactForm({ onSubmit, defaultInterest }: ContactFormProps) {
   const { toast } = useToast();
   const [formData, setFormData] = useState<FormData>({
     name: "",
+    company: "",
     email: "",
-    interest: "",
+    phone: "",
+    interest: defaultInterest || "",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (defaultInterest) {
+      setFormData(prev => ({ ...prev, interest: defaultInterest }));
+    }
+  }, [defaultInterest]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     if (onSubmit) {
@@ -46,34 +64,34 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
     }
 
     toast({
-      title: "Message Sent",
-      description: "We'll get back to you within 24-48 hours.",
+      title: "Správa odoslaná",
+      description: "Ozveme sa vám do 24-48 hodín.",
     });
 
-    setFormData({ name: "", email: "", interest: "", message: "" });
+    setFormData({ name: "", company: "", email: "", phone: "", interest: "", message: "" });
     setIsSubmitting(false);
   };
 
   return (
-    <section className="py-24 px-6 bg-muted border border-border rounded-md">
+    <section className="py-12 px-6 bg-muted border border-border rounded-md">
       <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-wider text-foreground uppercase">
-            GET IN TOUCH
+        <div className="text-center mb-10">
+          <h2 className="text-xl md:text-2xl font-bold tracking-wider text-foreground uppercase">
+            MÁM ZÁUJEM O VÝROBU
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Interested in our products or have questions? We're here to help.
+          <p className="mt-3 text-muted-foreground text-sm">
+            Vyplňte formulár a náš obchodný tím vás bude kontaktovať.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
               <label
                 htmlFor="name"
-                className="block text-sm font-medium tracking-wider text-muted-foreground uppercase mb-2"
+                className="block text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2"
               >
-                Name
+                Meno a priezvisko
               </label>
               <Input
                 id="name"
@@ -83,15 +101,37 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
                   setFormData({ ...formData, name: e.target.value })
                 }
                 required
-                className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30"
+                className="bg-background border-border"
                 data-testid="input-name"
               />
             </div>
 
             <div>
               <label
+                htmlFor="company"
+                className="block text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2"
+              >
+                Spoločnosť / Organizácia
+              </label>
+              <Input
+                id="company"
+                type="text"
+                value={formData.company}
+                onChange={(e) =>
+                  setFormData({ ...formData, company: e.target.value })
+                }
+                required
+                className="bg-background border-border"
+                data-testid="input-company"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label
                 htmlFor="email"
-                className="block text-sm font-medium tracking-wider text-muted-foreground uppercase mb-2"
+                className="block text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2"
               >
                 Email
               </label>
@@ -103,8 +143,27 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
                   setFormData({ ...formData, email: e.target.value })
                 }
                 required
-                className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30"
+                className="bg-background border-border"
                 data-testid="input-email"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="phone"
+                className="block text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2"
+              >
+                Telefón
+              </label>
+              <Input
+                id="phone"
+                type="tel"
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
+                className="bg-background border-border"
+                data-testid="input-phone"
               />
             </div>
           </div>
@@ -112,9 +171,9 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
           <div>
             <label
               htmlFor="interest"
-              className="block text-sm font-medium tracking-wider text-muted-foreground uppercase mb-2"
+              className="block text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2"
             >
-              Area of Interest
+              Záujem o výrobu
             </label>
             <Select
               value={formData.interest}
@@ -123,18 +182,17 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
               }
             >
               <SelectTrigger
-                className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30"
+                className="bg-background border-border"
                 data-testid="select-interest"
               >
-                <SelectValue placeholder="Select an option" />
+                <SelectValue placeholder="Vyberte kategóriu produktov" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="outerwear">Outerwear</SelectItem>
-                <SelectItem value="midlayers">Midlayers</SelectItem>
-                <SelectItem value="packs">Packs & Bags</SelectItem>
-                <SelectItem value="accessories">Accessories</SelectItem>
-                <SelectItem value="wholesale">Wholesale Inquiry</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
+                {interestOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -142,9 +200,9 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
           <div>
             <label
               htmlFor="message"
-              className="block text-sm font-medium tracking-wider text-muted-foreground uppercase mb-2"
+              className="block text-xs font-medium tracking-wider text-muted-foreground uppercase mb-2"
             >
-              Message
+              Správa
             </label>
             <Textarea
               id="message"
@@ -152,9 +210,9 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
               }
-              rows={5}
-              required
-              className="bg-muted border-border focus:border-primary focus:ring-2 focus:ring-primary/30 resize-none"
+              rows={4}
+              placeholder="Opíšte vaše požiadavky na výrobu..."
+              className="bg-background border-border resize-none"
               data-testid="textarea-message"
             />
           </div>
@@ -166,7 +224,7 @@ export default function ContactForm({ onSubmit }: ContactFormProps) {
             className="w-full py-6 text-sm font-semibold tracking-widest"
             data-testid="button-submit-contact"
           >
-            {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+            {isSubmitting ? "ODOSIELAM..." : "ODOSLAŤ DOPYT"}
           </Button>
         </form>
       </div>

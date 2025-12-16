@@ -57,7 +57,7 @@ export default function B2BProductCard({
           <span className="text-sm font-medium text-foreground">
             {priceLabel}
           </span>
-          <Link href="/contact">
+          <Link href={`/contact?product=${id}`}>
             <Button 
               size="sm"
               data-testid={`button-interest-${id}`}

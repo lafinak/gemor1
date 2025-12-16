@@ -1,9 +1,14 @@
+import { useSearch } from "wouter";
 import Header from "@/components/Header";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function Contact() {
+  const searchString = useSearch();
+  const params = new URLSearchParams(searchString);
+  const productInterest = params.get("product") || "";
+
   return (
     <div className="min-h-screen bg-background">
       <Header currentPath="/contact" />
@@ -14,7 +19,7 @@ export default function Contact() {
               KONTAKT
             </h1>
             <p className="mt-4 text-muted-foreground max-w-2xl">
-              Máte otázky o našich produktoch alebo záujem o veľkoobchodnú spoluprácu? Sme tu, aby sme vám pomohli.
+              Máte záujem o výrobu pracovných odevov? Vyplňte formulár a náš obchodný tím vás bude kontaktovať.
             </p>
           </div>
         </div>
@@ -22,7 +27,7 @@ export default function Contact() {
         <div className="py-12 px-6">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
-              <ContactForm />
+              <ContactForm defaultInterest={productInterest} />
             </div>
 
             <div className="space-y-8">
