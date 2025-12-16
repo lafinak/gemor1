@@ -1,14 +1,18 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 import jacketsImage from "@assets/Snímka_obrazovky_2025-12-15_225041_1765837566945.png";
 import aqapLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843723521.webp";
 import alpineJacketImage from "@assets/generated_images/black_hardshell_gore-tex_jacket.png";
 import tatraPantsImage from "@assets/generated_images/black_waterproof_hiking_pants.png";
 import hoodieImage from "@assets/generated_images/gray_technical_fleece_hoodie.png";
+
+type FilterCategory = "all" | "outdoor" | "profi";
 
 interface ProductItem {
   id: string;
@@ -17,6 +21,7 @@ interface ProductItem {
   status: string;
   statusType: "available" | "request" | "custom";
   category: string;
+  filterGroup: "outdoor" | "profi";
   imageUrl: string;
 }
 
@@ -28,6 +33,7 @@ const productItems: ProductItem[] = [
     status: "Skladom",
     statusType: "available",
     category: "Outdoor & Gore-Tex",
+    filterGroup: "outdoor",
     imageUrl: alpineJacketImage,
   },
   {
@@ -37,6 +43,7 @@ const productItems: ProductItem[] = [
     status: "Skladom",
     statusType: "available",
     category: "Outdoor & Gore-Tex",
+    filterGroup: "outdoor",
     imageUrl: tatraPantsImage,
   },
   {
@@ -46,6 +53,7 @@ const productItems: ProductItem[] = [
     status: "Skladom",
     statusType: "available",
     category: "Outdoor & Gore-Tex",
+    filterGroup: "outdoor",
     imageUrl: hoodieImage,
   },
   {
@@ -55,6 +63,7 @@ const productItems: ProductItem[] = [
     status: "Len pre ozbrojené zložky",
     statusType: "request",
     category: "Taktická Výstroj",
+    filterGroup: "profi",
     imageUrl: aqapLogo,
   },
   {
@@ -64,8 +73,15 @@ const productItems: ProductItem[] = [
     status: "Výroba na zákazku",
     statusType: "custom",
     category: "Záchranné Zložky",
+    filterGroup: "profi",
     imageUrl: jacketsImage,
   },
+];
+
+const filterOptions: { id: FilterCategory; label: string }[] = [
+  { id: "all", label: "Všetky" },
+  { id: "outdoor", label: "Outdoor & Civil" },
+  { id: "profi", label: "Profi & Taktika" },
 ];
 
 function ProductCard({ product }: { product: ProductItem }) {
@@ -114,6 +130,13 @@ function ProductCard({ product }: { product: ProductItem }) {
 }
 
 export default function Products() {
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>("all");
+
+  const filteredProducts = productItems.filter((product) => {
+    if (activeFilter === "all") return true;
+    return product.filterGroup === activeFilter;
+  });
+
   return (
     <div className="min-h-screen bg-white dark:bg-background">
       <Header currentPath="/products" />
@@ -130,12 +153,35 @@ export default function Products() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="flex items-center gap-2 flex-wrap">
+            {filterOptions.map((filter) => (
+              <Button
+                key={filter.id}
+                variant={activeFilter === filter.id ? "default" : "outline"}
+                size="sm"
+                className="rounded-full"
+                onClick={() => setActiveFilter(filter.id)}
+                data-testid={`filter-${filter.id}`}
+              >
+                {filter.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 pb-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {productItems.map((product) => (
+            {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+          
+          {filteredProducts.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground">
+              Žiadne produkty v tejto kategórii.
+            </div>
+          )}
         </div>
       </main>
       <Footer />
