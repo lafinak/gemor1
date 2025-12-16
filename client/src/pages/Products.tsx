@@ -13,13 +13,17 @@ const products = [
     title: "Zásahové a Služobné Odevy",
     description: "Komplexná výroba uniforiem pre HaZZ, Políciu a Záchranné služby.",
     imageUrl: jacketsImage,
+    tag: "B2B Kontrakt",
+    buttonText: "Mám záujem o výrobu",
   },
   {
     id: "goretex-program",
     category: "OUTDOOR & GORE-TEX PROGRAM",
-    title: "Membránové Odevy (Hardshell)",
-    description: "Licencovaná výroba nepremokavých odevov z materiálov GORE-TEX.",
+    title: "Outdoor Civilná Kolekcia",
+    description: "Špičkové membránové bundy dostupné aj pre verejnosť (B2C).",
     imageUrl: goretexLogo,
+    tag: "Predaj pre verejnosť",
+    buttonText: "Zobraziť ponuku",
   },
   {
     id: "takticka-vystroj",
@@ -27,6 +31,8 @@ const products = [
     title: "Bojové Uniformy (Combat)",
     description: "Výroba podľa vojenských špecifikácií a noriem AQAP 2110.",
     imageUrl: aqapLogo,
+    tag: "B2B Kontrakt",
+    buttonText: "Mám záujem o výrobu",
   },
 ];
 
@@ -66,6 +72,8 @@ export default function Products() {
                   title={product.title}
                   description={product.description}
                   imageUrl={product.imageUrl}
+                  tag={product.tag}
+                  buttonText={product.buttonText}
                 />
               ))}
             </div>
