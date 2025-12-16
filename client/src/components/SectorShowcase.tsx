@@ -12,21 +12,21 @@ const sectors = [
     title: "Záchranné Zložky",
     description: "Hasičský a záchranný zbor, Polícia, Záchranné zdravotné služby",
     image: jacketsImage,
-    href: "/products",
+    href: "/history",
   },
   {
     id: "ozbrojene-zlozky",
     title: "Ozbrojené Zložky",
     description: "Armáda, Colná správa, Bezpečnostné služby",
     image: productionImage,
-    href: "/products",
+    href: "/history",
   },
   {
     id: "priemysel-logistika",
     title: "Priemysel & Logistika",
     description: "Železnice, Pošta, Priemyselné podniky",
     image: companyImage,
-    href: "/products",
+    href: "/history",
   },
 ];
 
