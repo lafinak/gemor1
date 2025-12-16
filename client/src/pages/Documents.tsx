@@ -10,6 +10,9 @@ import {
 
 import euFondsImage from "@assets/eurofondyobrazok_1765837566945.jpg";
 import euFlagsImage from "@assets/unnamed_(1)_1765837566943.jpg";
+import aqapLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843723521.webp";
+import iso27001Logo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843718973.webp";
+import isoClusterLogo from "@assets/V_GEMOR_Fashion_s.r.o._dodržiavame_najvyššie_štandardy_kvalit_1765843711874.webp";
 
 const euInnovationText = `V roku 2019 sa naša spoločnosť rozhodla uchádzať o dotáciu z EU fondov v operačnom programe Výskum a inovácie.
 
@@ -284,8 +287,32 @@ export default function Documents() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="pb-6">
-                <div className="text-foreground whitespace-pre-line leading-relaxed">
-                  {qualityPolicyText}
+                <div className="space-y-6">
+                  <div className="text-foreground leading-relaxed">
+                    {qualityPolicyText}
+                  </div>
+                  <div className="flex flex-col items-center gap-6 pt-4">
+                    <div className="flex justify-center gap-8 flex-wrap">
+                      <img 
+                        src={aqapLogo} 
+                        alt="AQAP 2110 Certified" 
+                        className="h-24 w-24 object-contain"
+                        data-testid="img-aqap-2110"
+                      />
+                      <img 
+                        src={iso27001Logo} 
+                        alt="ISO 27001 Information Security Management" 
+                        className="h-24 w-24 object-contain"
+                        data-testid="img-iso-27001"
+                      />
+                    </div>
+                    <img 
+                      src={isoClusterLogo} 
+                      alt="ISO 9001, ISO 14001, ISO 45001 Certifications" 
+                      className="h-32 object-contain"
+                      data-testid="img-iso-cluster"
+                    />
+                  </div>
                 </div>
               </AccordionContent>
             </AccordionItem>
