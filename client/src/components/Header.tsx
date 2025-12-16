@@ -8,12 +8,12 @@ interface HeaderProps {
 }
 
 const navItems = [
-  { label: "PRODUCTS", href: "/products" },
-  { label: "TECHNOLOGY", href: "/technology" },
-  { label: "HISTORY", href: "/history" },
-  { label: "DOCUMENTS", href: "/documents" },
-  { label: "ABOUT", href: "/about" },
-  { label: "CONTACT", href: "/contact" },
+  { label: "DOMOV", href: "/" },
+  { label: "PRODUKTY", href: "/products" },
+  { label: "TECHNOLÓGIE", href: "/technology" },
+  { label: "DOKUMENTY", href: "/documents" },
+  { label: "REFERENCIE", href: "/history" },
+  { label: "KONTAKT", href: "/contact" },
 ];
 
 export default function Header({ currentPath = "/" }: HeaderProps) {
@@ -46,16 +46,23 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-4">
-            <span className="hidden md:inline text-sm text-gray-400 hover:text-white cursor-pointer transition-colors">
-              FIND A STORE
-            </span>
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="flex items-center gap-1 text-sm text-gray-400 hover:text-white transition-colors"
+              className="hidden md:flex items-center gap-1 text-sm text-gray-400 hover:text-white transition-colors"
               data-testid="button-search"
             >
-              SEARCH <Search className="h-4 w-4" />
+              HĽADAŤ <Search className="h-4 w-4" />
             </button>
+
+            <Link href="/contact">
+              <Button
+                size="sm"
+                className="hidden md:inline-flex bg-white text-black hover:bg-gray-100 text-xs font-medium tracking-wider"
+                data-testid="button-contact-cta"
+              >
+                KONTAKTOVAŤ
+              </Button>
+            </Link>
 
             <Button
               size="icon"
@@ -73,7 +80,7 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
           <div className="py-4 border-t border-gray-800">
             <input
               type="search"
-              placeholder="Search products..."
+              placeholder="Hľadať produkty..."
               className="w-full bg-gray-900 text-white px-4 py-3 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-600 placeholder-gray-500"
               data-testid="input-search"
               autoFocus
@@ -100,6 +107,18 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/contact"
+              className="mx-6 mt-4"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Button
+                className="w-full bg-white text-black hover:bg-gray-100 text-xs font-medium tracking-wider"
+                data-testid="mobile-button-contact-cta"
+              >
+                KONTAKTOVAŤ
+              </Button>
+            </Link>
           </nav>
         </div>
       )}

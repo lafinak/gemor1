@@ -1,23 +1,23 @@
 import { Link } from "wouter";
 
 const footerLinks = {
-  products: [
-    { label: "Outerwear", href: "/products?category=outerwear" },
-    { label: "Midlayers", href: "/products?category=midlayers" },
-    { label: "Packs", href: "/products?category=packs" },
-    { label: "Accessories", href: "/products?category=accessories" },
+  produkty: [
+    { label: "Pracovné odevy", href: "/products?category=workwear" },
+    { label: "Ochranné odevy", href: "/products?category=protective" },
+    { label: "Uniformy", href: "/products?category=uniforms" },
+    { label: "Doplnky", href: "/products?category=accessories" },
   ],
-  company: [
-    { label: "About", href: "/about" },
-    { label: "Technology", href: "/technology" },
-    { label: "Contact", href: "/contact" },
-    { label: "Careers", href: "/careers" },
+  spolocnost: [
+    { label: "O nás", href: "/about" },
+    { label: "Referencie", href: "/history" },
+    { label: "Kariéra", href: "/careers" },
+    { label: "Kontakt", href: "/contact" },
   ],
-  support: [
-    { label: "Size Guide", href: "/size-guide" },
-    { label: "Care Instructions", href: "/care" },
-    { label: "Warranty", href: "/warranty" },
-    { label: "Returns", href: "/returns" },
+  podpora: [
+    { label: "Technológie", href: "/technology" },
+    { label: "Dokumenty", href: "/documents" },
+    { label: "Certifikáty", href: "/documents" },
+    { label: "Podpora", href: "/contact" },
   ],
 };
 
@@ -31,21 +31,24 @@ export default function Footer() {
               GEMOR
             </span>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Professional workwear and tactical apparel. Certified by the highest international standards.
+              GEMOR Fashion s.r.o. | Prešov, Slovakia
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+              Profesionálne pracovné odevy certifikované podľa najvyšších medzinárodných štandardov.
             </p>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4">
-              Products
+              Produkty
             </h4>
             <ul className="space-y-3">
-              {footerLinks.products.map((link) => (
-                <li key={link.href}>
+              {footerLinks.produkty.map((link) => (
+                <li key={link.href + link.label}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid={`footer-link-${link.label.toLowerCase()}`}
+                    data-testid={`footer-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {link.label}
                   </Link>
@@ -56,15 +59,15 @@ export default function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4">
-              Company
+              Spoločnosť
             </h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
+              {footerLinks.spolocnost.map((link) => (
+                <li key={link.href + link.label}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid={`footer-link-${link.label.toLowerCase()}`}
+                    data-testid={`footer-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {link.label}
                   </Link>
@@ -75,15 +78,15 @@ export default function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4">
-              Support
+              Podpora
             </h4>
             <ul className="space-y-3">
-              {footerLinks.support.map((link) => (
-                <li key={link.href}>
+              {footerLinks.podpora.map((link) => (
+                <li key={link.href + link.label}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid={`footer-link-${link.label.toLowerCase()}`}
+                    data-testid={`footer-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {link.label}
                   </Link>
@@ -95,20 +98,22 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} GEMOR Fashion s.r.o. All rights reserved.
+            Všetky práva vyhradené &copy; {new Date().getFullYear()} GEMOR Fashion s.r.o.
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="footer-link-gdpr"
             >
-              Privacy Policy
+              Ochrana osobných údajov (GDPR)
             </Link>
             <Link
               href="/terms"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="footer-link-terms"
             >
-              Terms of Service
+              Obchodné podmienky
             </Link>
           </div>
         </div>
