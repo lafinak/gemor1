@@ -291,25 +291,23 @@ export default function Documents() {
                   <div className="text-foreground leading-relaxed">
                     {qualityPolicyText}
                   </div>
-                  <div className="flex flex-col items-center gap-6 pt-4">
-                    <div className="flex justify-center gap-8 flex-wrap">
-                      <img 
-                        src={aqapLogo} 
-                        alt="AQAP 2110 Certified" 
-                        className="h-24 w-24 object-contain"
-                        data-testid="img-aqap-2110"
-                      />
-                      <img 
-                        src={iso27001Logo} 
-                        alt="ISO 27001 Information Security Management" 
-                        className="h-24 w-24 object-contain"
-                        data-testid="img-iso-27001"
-                      />
-                    </div>
+                  <div className="flex justify-center items-center gap-8 flex-wrap pt-4">
+                    <img 
+                      src={aqapLogo} 
+                      alt="AQAP 2110 Certified" 
+                      className="h-28 w-28 object-contain"
+                      data-testid="img-aqap-2110"
+                    />
+                    <img 
+                      src={iso27001Logo} 
+                      alt="ISO 27001 Information Security Management" 
+                      className="h-28 w-28 object-contain"
+                      data-testid="img-iso-27001"
+                    />
                     <img 
                       src={isoClusterLogo} 
                       alt="ISO 9001, ISO 14001, ISO 45001 Certifications" 
-                      className="h-32 object-contain"
+                      className="h-28 object-contain"
                       data-testid="img-iso-cluster"
                     />
                   </div>
