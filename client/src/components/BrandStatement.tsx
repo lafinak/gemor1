@@ -5,9 +5,9 @@ interface BrandStatementProps {
 }
 
 export default function BrandStatement({
-  title = "DESIGNED FOR PURPOSE",
-  statement = "We build equipment for those who operate in the world's most demanding environments. Every stitch, every material choice, every design decision is driven by a singular focus: uncompromising performance when failure is not an option.",
-  tagline = "Precision. Durability. Excellence.",
+  title = "NAŠA FILOZOFIA",
+  statement = "Kvalita garantovaná tradíciou a certifikovanými procesmi.",
+  tagline = "Precíznosť. Odolnosť. Excelentnosť.",
 }: BrandStatementProps) {
   return (
     <section className="py-32 px-6">
