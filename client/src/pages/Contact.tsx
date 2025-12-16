@@ -11,11 +11,10 @@ export default function Contact() {
         <div className="py-16 px-6">
           <div className="max-w-7xl mx-auto">
             <h1 className="text-3xl md:text-4xl font-bold tracking-wider text-foreground uppercase">
-              CONTACT US
+              KONTAKT
             </h1>
             <p className="mt-4 text-muted-foreground max-w-2xl">
-              Have questions about our products or interested in wholesale
-              partnerships? We're here to help.
+              Máte otázky o našich produktoch alebo záujem o veľkoobchodnú spoluprácu? Sme tu, aby sme vám pomohli.
             </p>
           </div>
         </div>
@@ -29,7 +28,7 @@ export default function Contact() {
             <div className="space-y-8">
               <div className="p-6 bg-card rounded-md">
                 <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-6">
-                  CONTACT INFORMATION
+                  KONTAKTNÉ ÚDAJE
                 </h3>
 
                 <div className="space-y-6">
@@ -37,14 +36,14 @@ export default function Contact() {
                     <MapPin className="h-5 w-5 text-primary mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-foreground">
-                        Headquarters
+                        Adresa
                       </p>
                       <p className="text-sm text-muted-foreground mt-1">
-                        1234 Industrial Way
+                        GEMOR Fashion s.r.o.
                         <br />
-                        Vancouver, BC V6B 2R3
+                        Košická 44
                         <br />
-                        Canada
+                        Prešov 080 01
                       </p>
                     </div>
                   </div>
@@ -56,7 +55,7 @@ export default function Contact() {
                         Email
                       </p>
                       <p className="text-sm text-muted-foreground mt-1">
-                        info@vertex-tactical.com
+                        info@gemor.sk
                       </p>
                     </div>
                   </div>
@@ -65,10 +64,10 @@ export default function Contact() {
                     <Phone className="h-5 w-5 text-primary mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-foreground">
-                        Phone
+                        Telefón
                       </p>
                       <p className="text-sm text-muted-foreground mt-1">
-                        +1 (604) 555-0199
+                        +421 51 771 1234
                       </p>
                     </div>
                   </div>
@@ -77,32 +76,32 @@ export default function Contact() {
 
               <div className="p-6 bg-card rounded-md">
                 <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4">
-                  BUSINESS HOURS
+                  OTVÁRACIE HODINY
                 </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted-foreground">Monday - Friday</span>
-                    <span className="text-foreground">9:00 AM - 6:00 PM PST</span>
+                    <span className="text-muted-foreground">Pondelok - Piatok</span>
+                    <span className="text-foreground">8:00 - 16:00</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted-foreground">Saturday</span>
-                    <span className="text-foreground">10:00 AM - 4:00 PM PST</span>
+                    <span className="text-muted-foreground">Sobota</span>
+                    <span className="text-foreground">Zatvorené</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted-foreground">Sunday</span>
-                    <span className="text-foreground">Closed</span>
+                    <span className="text-muted-foreground">Nedeľa</span>
+                    <span className="text-foreground">Zatvorené</span>
                   </div>
                 </div>
               </div>
 
               <div className="p-6 bg-card rounded-md">
                 <h3 className="text-sm font-semibold tracking-wider text-foreground uppercase mb-4">
-                  WHOLESALE INQUIRIES
+                  VEĽKOOBCHODNÉ DOPYTY
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Interested in becoming a VERTEX dealer or distributor?
-                  Contact our wholesale team at{" "}
-                  <span className="text-foreground">wholesale@vertex-tactical.com</span>
+                  Máte záujem stať sa distribútorom GEMOR?
+                  Kontaktujte náš obchodný tím na{" "}
+                  <span className="text-foreground">obchod@gemor.sk</span>
                 </p>
               </div>
             </div>
