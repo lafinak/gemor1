@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroImage from "@assets/generated_images/tactical_operator_mountain_hero.png";
-import gemorlFashionLogo from "@assets/image_1768231629701.png";
+import gemorlFashionLogo from "@assets/image_1768232058101.png";
 
 interface HeroSectionProps {
   headline?: string;

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import gemorlLogo from "@assets/image_1768231622775.png";
+import gemorlLogo from "@assets/image_1768232036797.png";
 
 interface HeaderProps {
   currentPath?: string;
