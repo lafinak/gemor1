@@ -26,7 +26,7 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14 gap-4">
           <Link href="/" className="flex items-center gap-4">
-            <img src={gemorlLogo} alt="GEMOR" className="h-10 w-auto" />
+            <img src={gemorlLogo} alt="GEMOR" className="h-12 w-auto" />
             <span className="hidden lg:block text-[10px] text-gray-400 font-medium tracking-tighter uppercase leading-none max-w-[180px]">
               Špeciálna konfekcia pre ozbrojené zložky a priemysel
             </span>
