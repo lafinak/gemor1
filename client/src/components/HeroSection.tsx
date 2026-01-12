@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroImage from "@assets/generated_images/tactical_operator_mountain_hero.png";
+import gemorlFashionLogo from "@assets/77462223-14a5-483d-870b-7252324d940a_1768230896495.jpg";
 
 interface HeroSectionProps {
   headline?: string;
@@ -24,9 +25,16 @@ export default function HeroSection({
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-16">
-        <h1 className="text-2xl md:text-4xl lg:text-5xl font-medium tracking-wide text-white mb-4 max-w-3xl">
-          {headline}
-        </h1>
+        <div className="mb-4">
+          <img 
+            src={gemorlFashionLogo} 
+            alt="GEMOR Fashion" 
+            className="h-12 md:h-16 lg:h-20 w-auto bg-white px-3 py-2"
+          />
+        </div>
+        <p className="text-lg md:text-xl lg:text-2xl font-medium tracking-wide text-white mb-2 max-w-2xl">
+          Špeciálna konfekcia pre ozbrojené zložky a priemysel
+        </p>
         <p className="text-base md:text-lg font-light text-white/80 mb-8 max-w-xl">
           {subheadline}
         </p>
