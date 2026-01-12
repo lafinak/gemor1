@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroImage from "@assets/generated_images/tactical_operator_mountain_hero.png";
-import gemorlFashionLogo from "@assets/77462223-14a5-483d-870b-7252324d940a_1768230896495.jpg";
+import gemorlFashionLogo from "@assets/image_1768231629701.png";
 
 interface HeroSectionProps {
   headline?: string;
@@ -29,7 +29,7 @@ export default function HeroSection({
           <img 
             src={gemorlFashionLogo} 
             alt="GEMOR Fashion" 
-            className="h-12 md:h-16 lg:h-20 w-auto bg-white px-3 py-2"
+            className="h-12 md:h-16 lg:h-20 w-auto"
           />
         </div>
         <p className="text-lg md:text-xl lg:text-2xl font-medium tracking-wide text-white mb-2 max-w-2xl">

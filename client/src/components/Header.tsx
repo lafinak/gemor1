@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import gemorlLogo from "@assets/unnamed_1768230873657.jpg";
+import gemorlLogo from "@assets/image_1768231622775.png";
 
 interface HeaderProps {
   currentPath?: string;
@@ -26,7 +26,7 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14 gap-4">
           <Link href="/" className="flex items-center gap-4">
-            <img src={gemorlLogo} alt="GEMOR" className="h-6 w-auto bg-white px-2 py-1" />
+            <img src={gemorlLogo} alt="GEMOR" className="h-6 w-auto" />
             <span className="hidden lg:block text-[10px] text-gray-400 font-medium tracking-tighter uppercase leading-none max-w-[180px]">
               Špeciálna konfekcia pre ozbrojené zložky a priemysel
             </span>
