@@ -41,20 +41,26 @@ Preferred communication style: Simple, everyday language.
 
 ### Project Structure
 ```
-├── client/           # React frontend
+├── client/               # React frontend
 │   ├── src/
 │   │   ├── components/   # UI components (custom + shadcn)
 │   │   ├── pages/        # Route pages
 │   │   ├── contexts/     # React contexts (ThemeContext)
 │   │   ├── hooks/        # Custom hooks
 │   │   └── lib/          # Utilities and query client
-├── server/           # Express backend
-│   ├── index.ts      # Server entry point
-│   ├── routes.ts     # API route definitions
-│   ├── storage.ts    # Data access layer
-│   └── vite.ts       # Vite dev server integration
-├── shared/           # Shared code (schema, types)
-└── attached_assets/  # Static images and company assets
+├── server/               # Express backend
+│   ├── index.ts          # Server entry point
+│   ├── routes.ts         # API route definitions
+│   ├── storage.ts        # Data access layer
+│   └── vite.ts           # Vite dev server integration
+├── shared/               # Shared code (schema, types)
+├── attached_assets/      # Static images and company assets
+├── .devcontainer/        # GitHub Codespaces configuration
+│   └── devcontainer.json
+├── .env.example          # Environment variables template
+├── SETUP.md              # Migration and setup guide
+├── design_guidelines.md  # UI/UX design system
+└── replit.md             # This file - project documentation
 ```
 
 ### Key Pages
@@ -117,3 +123,79 @@ Preferred communication style: Simple, everyday language.
 
 ### Product Photos
 - Jacket photos and production facility images
+
+## Portability & Migration
+
+This project is designed to be portable and can run outside of Replit. The following files support migration to other environments:
+
+### Configuration Files
+
+| File | Purpose |
+|------|---------|
+| `.devcontainer/devcontainer.json` | GitHub Codespaces / VS Code Dev Containers configuration |
+| `.env.example` | Environment variables template (copy to `.env` and fill in values) |
+| `SETUP.md` | Comprehensive migration and setup guide |
+| `design_guidelines.md` | UI/UX design system documentation |
+
+### Environment Variables Required
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `SESSION_SECRET` | Yes | Random string for session encryption |
+| `PORT` | No | Server port (default: 5000) |
+| `NODE_ENV` | No | `development` or `production` |
+
+### Running Outside Replit
+
+**GitHub Codespaces:**
+1. Push to GitHub
+2. Open in Codespaces (uses `.devcontainer/devcontainer.json`)
+3. Start PostgreSQL via Docker
+4. Copy `.env.example` to `.env` and configure
+5. Run `npm run db:push && npm run dev`
+
+**Local Development:**
+1. Install Node.js 20+ and PostgreSQL 16+
+2. Run `npm install`
+3. Configure `.env` from `.env.example`
+4. Run `npm run db:push` to create tables
+5. Run `npm run dev` to start
+
+**Docker:**
+See `SETUP.md` for Docker Compose configuration.
+
+### Deployment Targets
+
+The app can be deployed to:
+- **Replit Deployments** (native, recommended)
+- **Railway** - Auto-detects Node.js, add PostgreSQL plugin
+- **Render** - Web Service + PostgreSQL database
+- **Vercel** - Requires serverless adapter modifications
+- **Fly.io** - Full container deployment
+
+### Database Migration
+
+To export data from Replit PostgreSQL:
+```bash
+pg_dump $DATABASE_URL > backup.sql
+```
+
+To import on new server:
+```bash
+psql $NEW_DATABASE_URL < backup.sql
+```
+
+## Scripts Reference
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server (port 5000) |
+| `npm run build` | Build for production |
+| `npm run start` | Run production build |
+| `npm run check` | TypeScript type checking |
+| `npm run db:push` | Push Drizzle schema to database |
+
+## Recent Changes
+
+- **January 2026**: Added portability files (.devcontainer, SETUP.md, .env.example) for GitHub Codespaces migration
