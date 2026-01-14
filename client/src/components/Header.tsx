@@ -68,11 +68,11 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
             <Button
               size="icon"
               variant="ghost"
-              className="md:hidden text-white hover:text-gray-300"
+              className="md:hidden text-white hover:text-gray-300 min-h-11 min-w-11"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               data-testid="button-mobile-menu"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
         </div>
@@ -114,7 +114,8 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
               onClick={() => setMobileMenuOpen(false)}
             >
               <Button
-                className="w-full bg-white text-black hover:bg-gray-100 text-xs font-medium tracking-wider"
+                size="lg"
+                className="w-full bg-white text-black hover:bg-gray-100 text-sm font-medium tracking-wider py-6"
                 data-testid="mobile-button-contact-cta"
               >
                 KONTAKTOVAŤ
