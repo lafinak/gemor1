@@ -115,7 +115,7 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
             >
               <Button
                 size="lg"
-                className="w-full bg-white text-black hover:bg-gray-100 text-sm font-medium tracking-wider py-6"
+                className="w-full bg-white text-black hover:bg-gray-100 text-sm font-medium tracking-wider"
                 data-testid="mobile-button-contact-cta"
               >
                 KONTAKTOVAŤ
