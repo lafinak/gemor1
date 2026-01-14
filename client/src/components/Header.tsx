@@ -26,7 +26,7 @@ export default function Header({ currentPath = "/" }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14 gap-4">
           <Link href="/" className="flex items-center">
-            <img src={gemorlLogo} alt="GEMOR" className="h-12 w-auto" />
+            <img src={gemorlLogo} alt="GEMOR" className="h-8 md:h-10 lg:h-12 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

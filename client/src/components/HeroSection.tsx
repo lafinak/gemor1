@@ -29,7 +29,7 @@ export default function HeroSection({
           <img 
             src={gemorlFashionLogo} 
             alt="GEMOR Fashion" 
-            className="h-40 md:h-56 lg:h-72 w-auto"
+            className="h-16 sm:h-24 md:h-40 lg:h-56 w-auto max-w-full"
           />
         </div>
         <p className="text-lg md:text-xl lg:text-2xl font-medium tracking-wide text-white mb-2 max-w-2xl">
