@@ -92,7 +92,7 @@ app.use((req, res, next) => {
       reusePort: true,
     },
     () => {
-      log(`serving on port ${port}`);
+      log(`Ruvector serving on port ${port}`);
     },
   );
 })();

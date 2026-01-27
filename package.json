@@ -1,8 +1,16 @@
 {
-  "name": "rest-express",
+  "name": "ruvector",
   "version": "1.0.0",
+  "description": "Ruvector - A distributed vector database that learns (implementation for fun)",
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "ruvector": "./bin/ruvector.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
   "scripts": {
     "dev": "NODE_ENV=development tsx server/index.ts",
     "build": "tsx script/build.ts",
